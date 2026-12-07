@@ -4,15 +4,17 @@ import os, re, subprocess
 D = os.path.dirname(os.path.abspath(__file__))
 orig = open(os.path.join(D, "ione_jas.tex")).read()
 tex = re.sub(r"\\input\{(generated/[^}]+)\}", lambda m: open(os.path.join(D, m.group(1))).read(), orig)
-tex = tex.replace("\\input{generated/numbers.tex}", "")
+tex = tex.replace("\\input{generated/numbers.tex}", "").replace("\\input{glyphtounicode}\\pdfgentounicode=1", "")
 for kind, pre in (("fig", "Figure"), ("tab", "Table")):
     env = "figure" if kind == "fig" else "table"
-    labs = re.findall(r"\\begin\{" + env + r"\}.*?\\label\{(" + kind + r":[^}]+)\}", tex, re.S)
+    labs = re.findall(r"\\begin\{" + env + r"\}\[.\].*?\\label\{(" + kind + r":[^}]+)\}", tex, re.S)
     for i, lab in enumerate(labs, 1):
-        tex = tex.replace(f"{pre}~\\ref{{{lab}}}", f"{pre} {i}")
+        tex = tex.replace(f"{pre}~\\ref{{{lab}}}", f"{pre} {i}").replace(f"{pre} \\ref{{{lab}}}", f"{pre} {i}")
         tex = re.sub(r"\\caption\{([^\n]*?)\}\\label\{" + re.escape(lab) + r"\}", lambda m: "\\caption{" + f"{pre} {i}. " + m.group(1) + "}", tex)
 tex = re.sub(r"\\begin\{table\}\[[tp]\]\\centering\\(?:small|scriptsize)\n\\caption\{([^\n]*)\}\n(.*?)\\end\{table\}",
              lambda m: "\\noindent\\textbf{" + m.group(1).split(". ", 1)[0] + ".} " + m.group(1).split(". ", 1)[1] + "\n\n" + m.group(2), tex, flags=re.S)
+tex = tex.replace("\\refstepcounter{figure}", "").replace("\\medskip Figure \\thefigure", "")
+tex = re.sub(r"\\label\{fig:([^}]+)\}", "", tex)
 tex = re.sub(r"\\includegraphics\[[^\]]*\]\{generated/([^}]+)\.pdf\}", r"\\includegraphics{generated/\1.png}", tex)
 tex = re.sub(r"\\label\{eq:[^}]+\}", "", tex).replace("\\textstyle", "")
 tex = tex.replace("\\addlinespace", "").replace("\\toprule", "\\hline").replace("\\midrule", "\\hline").replace("\\bottomrule", "\\hline")

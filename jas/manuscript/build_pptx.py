@@ -4,7 +4,9 @@ from pptx import Presentation
 from pptx.util import Inches, Pt
 D = os.path.dirname(os.path.abspath(__file__))
 tex = open(os.path.join(D, "ione_jas.tex")).read()
-figs = re.findall(r"\\begin\{figure\}.*?\\includegraphics\[[^\]]*\]\{generated/([^}]+)\.pdf\}.*?\\caption\{([^\n]*?)\}\\label", tex, re.S)
+stems = re.findall(r"\\begin\{figure\}.*?\\includegraphics\[[^\]]*\]\{generated/([^}]+)\.pdf\}.*?\\label\{(fig:[^}]+)\}", tex, re.S)
+caps = dict(re.findall(r"\\textbf\{Figure \\ref\{(fig:[^}]+)\}\.\} ([^\n]*)", tex))
+figs = [(st, caps[lab]) for st, lab in stems]
 macros = dict(re.findall(r"\\newcommand\{\\(\w+)\}\{([^}]*)\}", open(os.path.join(D, "generated", "numbers.tex")).read()))
 prs = Presentation(); prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5)
 for i, (stem, cap) in enumerate(figs, 1):
