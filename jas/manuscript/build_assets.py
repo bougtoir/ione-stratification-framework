@@ -47,7 +47,7 @@ mac("simMinutes", meta["seconds"] / 60, "{:.0f}")
 ua = main[main.method == "IONE_UA"]
 mac("uaMinCover", ua.cover.min()); mac("uaMinCoverIdset", ua.cover_id.min())
 mac("uaMaxFalseSign", ua.false_sign.max())
-w = main[main.method == "WALD"]
+w = main[(main.method == "WALD") & (main.level == "L3")]
 mac("waldMinCover", w.cover.min()); mac("waldCellsBelow", int((w.cover < 0.95 - 2 * w.cover_mcse.clip(lower=0.0069)).sum()), "{:d}")
 mac("waldCellsTotal", len(w), "{:d}"); mac("waldMaxFalseSign", w.false_sign.max())
 nc = main[main.method == "NEWCOMBE"]
@@ -67,6 +67,12 @@ for meth, tag in (("WALD", "Wald"), ("NEWCOMBE", "New"), ("PROJ_RAW", "Raw")):
     mac(f"power{tag}LThree", s[s.theta.abs() > 1e-12].correct_sign.mean())
 s = main[(main.method == "PROJ_RAW") & (main.level == "SUB")]
 mac("widthRawSUB", s.width.mean())
+k3 = main[main.K == 3]
+for lev in ("L2", "PART"):
+    for meth, mt in (("IONE_ID", "Id"), ("IONE_UA", "Ua")):
+        mac(f"kThree{mt}Width{lev}", k3[(k3.level == lev) & (k3.method == meth)].width.mean())
+nr = sim[(sim.block == "nonrandom") & (sim.method == "IONE_UA") & (sim.level == "L2")]
+mac("nonrandomUaLTwoAbstain", nr.abstain.mean())
 mac("uaAbstain", main[main.method == "IONE_UA"].abstain.max())
 mac("uaMsMean", 1000 * main[main.method == "IONE_UA"].sec.mean(), "{:.1f}")
 for b in ("transport", "nonrandom"):
@@ -160,10 +166,10 @@ fig, ax = plt.subplots(figsize=(4.6, 2.8))
 for (N, prev), mk in zip([(300, 0.1), (300, 0.4), (3000, 0.1), (3000, 0.4)], ["o", "s", "^", "D"]):
     ys = []
     for lev in ("L2", "PART", "SUB", "L3"):
-        s = main[(main.method == "IONE_UA") & (main.level == lev) & (main.N == N) & (main.prev == prev)]
+        s = main[(main.method == "IONE_UA") & (main.level == lev) & (main.N == N) & (main.prev == prev) & (main.K == 3)]
         ys.append(s.width.mean() if len(s) else math.nan)
     ax.plot(range(4), ys, marker=mk, label=f"N={N}, prevalence={prev}")
-ax.set_xticks(range(4)); ax.set_xticklabels(["L2", "PART (K=3)", "SUB", "L3"]); ax.set_ylabel("Mean width of 95% set")
+ax.set_xticks(range(4)); ax.set_xticklabels(["L2", "PART", "SUB", "L3"]); ax.set_ylabel("Mean width of 95% set (K=3 scenarios)")
 ax.legend(frameon=False, fontsize=7); fig.tight_layout()
 fig.savefig(os.path.join(GEN, "fig_sim_width.pdf")); fig.savefig(os.path.join(GEN, "fig_sim_width.png"), dpi=300)
 plt.close(fig)
