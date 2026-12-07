@@ -9,7 +9,7 @@
 | 02_JAS_FIT_AND_CLOSEST_PRIOR_MATRIX.md | JAS requirements (evidence status) and ≥8 closest prior methods |
 | 03_ESTIMAND_AND_INFERENCE_SPEC.md | estimand, information levels, identified set, projection confidence set, refusals, non-claims |
 | ../protocol/04_SIMULATION_PROTOCOL_LOCKED.md | ADEMP protocol (committed before the full run) |
-| 05_CODE_TEST_AUDIT_AND_INDEPENDENT_REFERENCE.md | code/test audit and independent oracles (63 tests) |
+| 05_CODE_TEST_AUDIT_AND_INDEPENDENT_REFERENCE.md | code/test audit and independent oracles (66 tests) |
 | ../results/sim/06_FULL_SIMULATION_RESULTS.csv | 112 cells × 1000 replicates with MCSE |
 | ../results/07_REAL_AGGREGATE_DATA_LEDGER.csv | real aggregate data with source locations |
 | 08_SOFTWARE_COMPARISON_AND_USAGE.md | API, CLI, schema, comparison |
