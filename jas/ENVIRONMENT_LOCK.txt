@@ -1,0 +1,9 @@
+Python 3.10.12
+matplotlib==3.10.9
+numpy==2.2.6
+pandas==2.3.3
+pytest==9.2.0
+python-pptx==1.0.2
+scipy==1.15.3
+pandoc 2.9.2.1
+pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian)
