@@ -3,6 +3,22 @@
 Open-source Python package for auditing what published aggregate trial
 evidence can — and cannot — support for a clinical decision.
 
+## Uncertainty-aware identification (`ione infer`, v0.3.0)
+
+`ione.inference` computes, for a target set of baseline strata in a two-arm trial with a binary outcome and any number of strata K >= 2:
+
+* the **identification-only** set of the stratum risk difference implied by the published items (exact linear-fractional program; status `IDENTIFICATION_ONLY_*`, no sampling uncertainty), and
+* a **finite-sample 95% projection confidence set** (Bonferroni-adjusted Clopper-Pearson intervals for every published item, projected under randomization; status `INFERENTIALLY_SUPPORTED_*` or `AMBIGUOUS`), with automatic detection of exactly reconstructable target counts,
+* refusal states `UNSUPPORTED` (post-randomization stratifier), `INFEASIBLE`, `SOLVER_FAILURE`.
+
+```bash
+pip install -e .[test]
+ione infer --json examples/recovery_noO2_L3.json
+python -m pytest -q
+```
+
+Input schema: `docs/table_spec.schema.json`. Reproduction of all simulation and real-data results: `bash jas/reproduce.sh` (see `jas/package/`).
+
 ## Current product: aggregate-evidence decision audit (`ione` package)
 
 Given published arm-level event counts, subgroup tables and margins

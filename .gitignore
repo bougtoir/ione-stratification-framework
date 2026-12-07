@@ -3,3 +3,10 @@ dist/
 *.egg-info/
 __pycache__/
 .pytest_cache/
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.blg
+*.synctex.gz
