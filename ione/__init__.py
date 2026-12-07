@@ -14,7 +14,7 @@ from .identifiability import audit_decision, DecisionVerdict
 from .augmentation import suggest_augmentation, AugmentationOption
 from .proximity import ProximityProfile
 
-__version__ = "0.1.0"
+__version__ = "0.3.0"
 __all__ = [
     "ArmCount", "SubgroupTable", "EffectSummary",
     "audit_decision", "DecisionVerdict",
