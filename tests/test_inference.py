@@ -130,3 +130,14 @@ def test_k4_target_union_of_strata():
     sp = spec_from_counts(sizes, events, dict(sizes=True, events_of=(0, 1)), (0, 1))
     r = identification_bounds(sp)
     assert r.lo == pytest.approx(28 / 300 - 40 / 300)
+
+
+def test_cli_infer_json(tmp_path, capsys):
+    import json
+    from ione.cli import main
+    rc = main(["infer", "--json", "examples/recovery_noO2_L3.json"])
+    out = json.loads(capsys.readouterr().out)
+    assert rc == 0
+    assert out["identification_only"]["status"] == "IDENTIFICATION_ONLY_POSITIVE"
+    assert out["uncertainty_aware"]["status"] == "AMBIGUOUS"
+    assert out["reconstructed_target_counts"] == [[145, 1034], [89, 501]]

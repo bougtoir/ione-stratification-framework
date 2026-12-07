@@ -407,3 +407,52 @@ def spec_from_counts(sizes, events, report, target, name="",
                 items.append(Item("risk", a, (s,), int(events[a][s]),
                                   int(sizes[a][s]), f"arm{a} stratum{s} events"))
     return TableSpec(K, n, items, tuple(target), stratifier_timing, name=name)
+
+
+# ---------------------------------------------------------------------------
+# JSON interface
+
+def spec_from_dict(d) -> TableSpec:
+    """Build a TableSpec from the JSON schema in docs/table_spec.schema.json."""
+    strata = list(d["strata"])
+    pos = {s: i for i, s in enumerate(strata)}
+    arms = {"control": 0, "treatment": 1}
+    n = (int(d["arm_n"]["control"]), int(d["arm_n"]["treatment"]))
+    items = []
+    for it in d["items"]:
+        a = arms[it["arm"]]
+        S = tuple(pos[s] for s in it["strata"])
+        denom = int(it.get("denom", n[a]))
+        items.append(Item(it["kind"], a, S, int(it["count"]), denom,
+                          it.get("label", f"{it['arm']} {it['kind']} {'+'.join(it['strata'])}")))
+    return TableSpec(len(strata), n, items, tuple(pos[s] for s in d["target"]),
+                     d.get("stratifier_timing", "baseline"), d.get("event_label", "event"),
+                     d.get("name", ""), dict(source=d.get("source", "")))
+
+
+def audit_table(spec: TableSpec, alpha: float = 0.05, delta: float = 0.0) -> dict:
+    """Traceable report: both outputs, item intervals and diagnostics."""
+    idb = identification_bounds(spec, delta)
+    cs = projection_confidence_set(spec, alpha, delta)
+    m = max(len(spec.items), 1)
+    def r(x):
+        return None if (x is None or not math.isfinite(x)) else round(float(x), 6)
+    return {
+        "name": spec.name, "event": spec.event_label,
+        "estimand": "risk difference P(Y=1|X in T,A=1) - P(Y=1|X in T,A=0); "
+                    "negative = lower event risk under treatment",
+        "target_strata": list(spec.target),
+        "identification_only": {"status": idb.status.value, "lo": r(idb.lo), "hi": r(idb.hi),
+                                "detail": idb.detail,
+                                "warning": "no sampling uncertainty; not an inferential statement"},
+        "uncertainty_aware": {"status": cs.status.value, "lo": r(cs.lo), "hi": r(cs.hi),
+                              "level": cs.level, "detail": cs.detail},
+        "reconstructed_target_counts": reconstructed_counts(spec) if spec.check() is None else None,
+        "items": [{"label": it.label, "kind": it.kind, "arm": it.arm, "strata": list(it.strata),
+                   "count": it.count, "denom": it.denom,
+                   "cp_interval": [r(v) for v in clopper_pearson(it.count, it.denom, alpha / m)]}
+                  for it in spec.items],
+        "not_addressed": ["transport to a target population differing from the trial",
+                          "effect modification within the target stratum",
+                          "clinical utility and patient preferences"],
+    }

@@ -3,6 +3,7 @@
     ione audit --study recovery        # built-in verified example
     ione audit --csv subgroups.csv     # name,treat_events,treat_n,ctrl_events,ctrl_n
     ione borrow-check --study recovery --target noO2
+    ione infer --json table.json [--alpha 0.05]   # uncertainty-aware audit
 """
 from __future__ import annotations
 
@@ -45,7 +46,20 @@ def main(argv=None):
     b = sub.add_parser("borrow-check", help="leave-one-subgroup-out check")
     b.add_argument("--study", required=True)
     b.add_argument("--target", required=True)
+    c = sub.add_parser("infer", help="identification + projection confidence set "
+                       "for a target stratum from a JSON table specification")
+    c.add_argument("--json", required=True)
+    c.add_argument("--alpha", type=float, default=0.05)
+    c.add_argument("--threshold", type=float, default=0.0)
     args = p.parse_args(argv)
+
+    if args.cmd == "infer":
+        from .inference import audit_table, spec_from_dict
+        with open(args.json) as f:
+            spec = spec_from_dict(json.load(f))
+        json.dump(audit_table(spec, args.alpha, args.threshold), sys.stdout, indent=2)
+        print()
+        return 0
 
     if args.cmd == "audit":
         if args.study:
