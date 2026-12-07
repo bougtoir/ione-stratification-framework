@@ -49,7 +49,7 @@ Every item constrains $r$ linearly: sizes and event counts directly, conditional
 \subsection{Finite-sample projection confidence set}
 Let $m$ be the number of published items and $[L_j,U_j]$ the exact Clopper--Pearson interval at level $\alpha/m$ for item $j$. Define
 \begin{equation}
-C_\alpha=\Bigl\{\theta(r):\ r\ge0,\ \textstyle\sum_{s,y}r_{asy}=1,\ q_s \text{ common to both arms},\ L_j\le f_j(r)\le U_j,\ j=1,\dots,m\Bigr\},\label{eq:cs}
+C_\alpha=\left\{\theta(r):\ r\ge0,\ \textstyle\sum_{s,y}r_{asy}=1,\ q_s \text{ common to both arms},\ L_j\le f_j(r)\le U_j,\ j=1,\dots,m\right\},\label{eq:cs}
 \end{equation}
 where $f_j$ is the population value of item $j$. Its endpoints are again two linear programs after the Charnes--Cooper transformation, now with both arms coupled through randomization. By Bonferroni's inequality \cite{bonferroni_dunn1961} all $m$ intervals cover simultaneously with probability at least $1-\alpha$, whatever the dependence between items (items from the same arm are multinomially dependent), and on that event the true $r$ is feasible, so $C_\alpha$ contains the population identified set and in particular $\theta$. The guarantee is finite-sample and requires neither point identification nor regularity; zero counts and boundary probabilities are handled exactly by the Clopper--Pearson construction. When the report determines both target counts exactly---L3, or SUB by subtraction---the method detects this from the identification step and uses the two-item Bonferroni--Clopper--Pearson difference, which has the same guarantee with $m=2$. If $C_\alpha$ excludes a threshold $\delta$ (default 0) the status is INFERENTIALLY\_SUPPORTED\_NEGATIVE or \_POSITIVE; otherwise AMBIGUOUS.
 
@@ -61,7 +61,6 @@ The protocol was fixed and committed before the full run (ADEMP structure \cite{
 
 Table~\ref{tab:sim} summarises the main block. The projection set covered $\theta$ in at least \uaMinCover{} of replicates in every scenario and level, and contained the population identified set in at least \uaMinCoverIdset{}; its largest false sign-declaration rate was \uaMaxFalseSign{}. Reading the identification-only output as if it were inferential is unsafe: at L3, where it reduces to the observed difference, its mean coverage was \idLThreeMeanCover{} and its false sign-declaration rate reached \idLThreeMaxFalseSign{}. The Wald interval had minimum coverage \waldMinCover{} and fell clearly below nominal in \waldCellsBelow{} of \waldCellsTotal{} L3 scenarios; the Newcombe interval had minimum coverage \newMinCover{}. Conservatism is the price of the finite-sample guarantee: at L3 the mean width was \uaWidthLThree{} for the projection set against \widthNewLThree{} for Newcombe and \widthWaldLThree{} for Wald, and the proportion of correct sign declarations under a non-null effect was \uaPowerLThree{} against \powerNewLThree{} and \powerWaldLThree{}. The reconstruction shortcut matters: at SUB the raw projection over all items had mean width \widthRawSUB{} against \uaWidthSUB{} with the shortcut (Figure~\ref{fig:sim}). Without target event counts the sets were rarely informative (mean width \uaWidthLTwo{} at L2), and partial reporting (PART) narrowed them only modestly (Figure~\ref{fig:width}). No solver failures or abstentions occurred in the main block (maximum abstention rate \uaAbstain{}); a call took \uaMsMean{} ms on average.
 
-Under transport failure every method targets the trial population, so coverage of the target-population effect can collapse (minimum \transportUaMinCover{} for the projection set and \transportWaldMinCover{} for Wald at L3). Under broken randomization the L3 analysis remains valid for the stratum-specific contrast (minimum coverage \nonrandomUaMinCover{}), whereas the randomization restriction used at lower levels is violated; such tables are flagged as incompatible rather than given a confident answer only when the violation is large.
 
 \begin{table}[t]\centering\scriptsize
 \caption{Main simulation block: performance by information level and method across scenarios (\simReps{} replicates per scenario; MCSE of a coverage near 0.95 is about 0.007).}\label{tab:sim}
@@ -69,14 +68,17 @@ Under transport failure every method targets the trial population, so coverage o
 \end{table}
 
 \begin{figure}[t]\centering
-\includegraphics[width=\textwidth]{generated/fig2_sim_l3.pdf}
+\includegraphics[width=\textwidth]{generated/fig_sim_l3.pdf}
 \caption{Per-scenario coverage of $\theta$ (left) and mean width (right) at L3, main block. Dashed line: nominal 0.95.}\label{fig:sim}
 \end{figure}
 
 \begin{figure}[t]\centering
-\includegraphics[width=0.66\textwidth]{generated/fig3_sim_width.pdf}
+\includegraphics[width=0.66\textwidth]{generated/fig_sim_width.pdf}
 \caption{Mean width of the 95\% projection set by information level, trial size and target prevalence (main block).}\label{fig:width}
 \end{figure}
+
+Under transport failure every method targets the trial population, so coverage of the target-population effect can collapse (minimum \transportUaMinCover{} for the projection set and \transportWaldMinCover{} for Wald at L3). Under broken randomization the L3 analysis remains valid for the stratum-specific contrast (minimum coverage \nonrandomUaMinCover{}), whereas the randomization restriction used at lower levels is violated; such tables are flagged as incompatible rather than given a confident answer only when the violation is large.
+
 
 \section{Applications}
 \subsection{RECOVERY: dexamethasone by respiratory support}
@@ -88,7 +90,7 @@ RECOVERY \cite{recovery2021} reported stratum sizes in its baseline table and 28
 \end{table}
 
 \begin{figure}[t]\centering
-\includegraphics[width=\textwidth]{generated/fig1_recovery_ladder.pdf}
+\includegraphics[width=\textwidth]{generated/fig_recovery_ladder.pdf}
 \caption{RECOVERY information ladder. Red: identification-only set (diamond if a point); blue: 95\% projection confidence set.}\label{fig:rec}
 \end{figure}
 

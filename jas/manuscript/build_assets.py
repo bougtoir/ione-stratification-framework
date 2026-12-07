@@ -136,7 +136,7 @@ axes[0].plot([], [], color="#1f77b4", lw=2.2, label="95% projection set")
 fig.supxlabel("Risk difference of 28-day death (dexamethasone $-$ usual care)", y=0.1)
 fig.legend(loc="lower center", ncol=2, frameon=False, bbox_to_anchor=(0.5, -0.01))
 fig.tight_layout(rect=(0, 0.12, 1, 1))
-fig.savefig(os.path.join(GEN, "fig1_recovery_ladder.pdf")); fig.savefig(os.path.join(GEN, "fig1_recovery_ladder.png"), dpi=300)
+fig.savefig(os.path.join(GEN, "fig_recovery_ladder.pdf")); fig.savefig(os.path.join(GEN, "fig_recovery_ladder.png"), dpi=300)
 plt.close(fig)
 
 # ---- Figure 2: coverage and width by method at L3/SUB across main cells
@@ -152,7 +152,7 @@ for ax, yl in zip(axes, ("Coverage of $\\theta$ (per cell)", "Mean width (per ce
     ax.set_xticks(range(len(ms))); ax.set_xticklabels([m.replace("_", "\n") for m in ms]); ax.set_ylabel(yl)
 axes[0].set_title("L3 (published target counts)"); axes[1].set_title("L3 (published target counts)")
 fig.tight_layout()
-fig.savefig(os.path.join(GEN, "fig2_sim_l3.pdf")); fig.savefig(os.path.join(GEN, "fig2_sim_l3.png"), dpi=300)
+fig.savefig(os.path.join(GEN, "fig_sim_l3.pdf")); fig.savefig(os.path.join(GEN, "fig_sim_l3.png"), dpi=300)
 plt.close(fig)
 
 # ---- Figure 3: informativeness of IONE_UA by level and prevalence/N
@@ -165,6 +165,6 @@ for (N, prev), mk in zip([(300, 0.1), (300, 0.4), (3000, 0.1), (3000, 0.4)], ["o
     ax.plot(range(4), ys, marker=mk, label=f"N={N}, prevalence={prev}")
 ax.set_xticks(range(4)); ax.set_xticklabels(["L2", "PART (K=3)", "SUB", "L3"]); ax.set_ylabel("Mean width of 95% set")
 ax.legend(frameon=False, fontsize=7); fig.tight_layout()
-fig.savefig(os.path.join(GEN, "fig3_sim_width.pdf")); fig.savefig(os.path.join(GEN, "fig3_sim_width.png"), dpi=300)
+fig.savefig(os.path.join(GEN, "fig_sim_width.pdf")); fig.savefig(os.path.join(GEN, "fig_sim_width.png"), dpi=300)
 plt.close(fig)
 print(len(macros), "macros")
