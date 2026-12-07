@@ -257,19 +257,39 @@ def _with_implied_sizes(spec):
     extra = []
     for a in (0, 1):
         known = _determined_sizes(spec, a)
-        seen = {tuple(sorted(it.strata)) for it in spec.items
+        seen = {(tuple(sorted(it.strata)), it.count) for it in spec.items
                 if it.arm == a and it.kind == "size"}
         for it in spec.items:
             S = tuple(sorted(it.strata))
-            if (it.arm != a or it.kind != "risk" or S in seen
-                    or all(t in known for t in S)):
+            if (it.arm != a or it.kind != "risk" or (S, it.denom) in seen
+                    or (all(t in known for t in S)
+                        and sum(known[t] for t in S) == it.denom)):
                 continue
-            seen.add(S)
+            seen.add((S, it.denom))
             extra.append(Item("size", a, S, it.denom, spec.arm_n[a],
                               f"{it.label} (implied size)"))
     if not extra:
         return spec
     return replace(spec, items=list(spec.items) + extra)
+
+
+def _counts_consistent(spec):
+    """False if no pair of arm-specific distributions reproduces every
+    observed proportion exactly (a reporting error), else True."""
+    if any(it.kind == "risk" and it.denom > spec.arm_n[it.arm]
+           for it in spec.items):
+        return False
+    spec = _with_implied_sizes(spec)
+    K = spec.n_strata
+    A_eq, b_eq = _base_eq(K, (0, 1))
+    for it in spec.items:
+        f, size = _functional(K, it)
+        p = it.count / it.denom
+        A_eq.append(f if size is None else f - p * size)
+        b_eq.append(p if size is None else 0.0)
+    res = linprog(np.zeros(4 * K), A_eq=np.array(A_eq), b_eq=np.array(b_eq),
+                  bounds=(0, None), method="highs")
+    return res.status != 2
 
 
 def identification_bounds(spec: TableSpec, delta: float = 0.0) -> SetResult:
@@ -279,6 +299,9 @@ def identification_bounds(spec: TableSpec, delta: float = 0.0) -> SetResult:
     why = spec.check()
     if why:
         return SetResult(Status.UNSUPPORTED, math.nan, math.nan, None, why)
+    if not _counts_consistent(spec):
+        return SetResult(Status.INFEASIBLE, math.nan, math.nan, None,
+                         "observed counts are mutually inconsistent")
     spec = _with_implied_sizes(spec)
     point = [(it.count / it.denom,) * 2 for it in spec.items]
     return _separable(spec, point, delta, None,
@@ -293,11 +316,11 @@ def projection_confidence_set(spec: TableSpec, alpha: float = 0.05,
     why = spec.check()
     if why:
         return SetResult(Status.UNSUPPORTED, math.nan, math.nan, 1 - alpha, why)
-    spec = _with_implied_sizes(spec)
-    if spec.items and identification_bounds(spec).status == Status.INFEASIBLE:
+    if not _counts_consistent(spec):
         return SetResult(Status.INFEASIBLE, math.nan, math.nan, 1 - alpha,
                          "observed counts are mutually inconsistent "
                          "(reporting error); no inference")
+    spec = _with_implied_sizes(spec)
     m = len(spec.items)
     if m == 0:
         return SetResult(_verdict(-1.0, 1.0, delta, True), -1.0, 1.0,

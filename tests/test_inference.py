@@ -172,3 +172,31 @@ def test_inconsistent_counts_infeasible_for_inference_too():
     spec = inf.TableSpec(3, (300, 300), items, (1,))
     assert inf.identification_bounds(spec).status == inf.Status.INFEASIBLE
     assert inf.projection_confidence_set(spec).status == inf.Status.INFEASIBLE
+
+
+def test_zero_target_in_one_arm_still_gives_confidence_set():
+    import ione.inference as inf
+    spec = inf.spec_from_counts([[100, 0], [90, 10]], [[10, 0], [9, 2]],
+                                dict(totals=True, sizes=True), target=[1])
+    r = inf.projection_confidence_set(spec)
+    assert r.status != inf.Status.INFEASIBLE
+
+
+def test_conflicting_risk_denominators_infeasible():
+    import ione.inference as inf
+    items = []
+    for a in (0, 1):
+        items += [inf.Item("events", a, (0, 1), 20, 200),
+                  inf.Item("risk", a, (0,), 5, 50), inf.Item("risk", a, (0,), 10, 100)]
+    spec = inf.TableSpec(2, (200, 200), items, (1,))
+    assert inf.identification_bounds(spec).status == inf.Status.INFEASIBLE
+    assert inf.projection_confidence_set(spec).status == inf.Status.INFEASIBLE
+
+
+def test_risk_denominator_above_arm_size_infeasible_not_crash():
+    import ione.inference as inf
+    items = [inf.Item("events", 0, (0, 1), 20, 200), inf.Item("events", 1, (0, 1), 20, 200),
+             inf.Item("risk", 0, (0,), 5, 250), inf.Item("risk", 1, (0,), 5, 50)]
+    spec = inf.TableSpec(2, (200, 200), items, (1,))
+    assert inf.identification_bounds(spec).status == inf.Status.INFEASIBLE
+    assert inf.projection_confidence_set(spec).status == inf.Status.INFEASIBLE
