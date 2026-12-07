@@ -63,5 +63,9 @@ for t in doc.tables:
             for p in c.paragraphs:
                 for r in p.runs:
                     r.font.size = Pt(7 if ncol > 5 else 9)
+for par in list(doc.paragraphs):
+    txt = par.text.strip()
+    if re.match(r"Table \d+\.", txt) or txt == "Figure captions" or par._p.findall(".//" + qn("w:drawing")):
+        par.paragraph_format.page_break_before = True
 doc.save(os.path.join(D, "ione_jas.docx"))
 print("tables fitted:", len(doc.tables))
