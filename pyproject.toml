@@ -9,7 +9,7 @@ description = "IONE: Identifiability-Oriented Navigation of Evidence (aggregate-
 readme = "README.md"
 license = {text = "MIT"}
 authors = [{name = "Tatsuki Onishi", email = "bougtoir@gmail.com"}]
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 dependencies = [
     "numpy>=1.21",
     "scipy>=1.9",
