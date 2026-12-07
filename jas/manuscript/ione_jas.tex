@@ -1,0 +1,115 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,graphicx,setspace,xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\onehalfspacing
+\input{generated/numbers.tex}
+\title{What do published subgroup tables of a randomized trial establish? Exact identification and finite-sample confidence sets for stratum-specific risk differences, with the IONE software}
+\author{Tatsuki Onishi\\[2pt]\small Data Science and AI Innovation Research Promotion Center, Shiga University, Hikone, Japan\\\small bougtoir@gmail.com}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Clinicians usually have access to published aggregate tables of randomized trials, not to individual participant data. Whether such tables establish the direction of a treatment effect in a particular baseline subgroup depends on which counts are reported and on sampling variability, and the two sources of uncertainty are easily conflated. We formulate the problem for a two-arm trial with a binary outcome and $K\ge 2$ baseline strata, in which any published item---stratum sizes, event counts or conditional risks for arbitrary unions of strata---is a binomial count. The sharp identified set of the stratum-specific risk difference is the range of a linear-fractional program, solved exactly by the Charnes--Cooper transformation. Sampling uncertainty is handled by projecting Bonferroni-adjusted Clopper--Pearson intervals for all published items through the same program, which yields a confidence set with finite-sample coverage of at least $1-\alpha$ for the population identified set without regularity conditions; exact reconstruction of target counts is detected automatically. Separate status labels distinguish identification-only statements from inferentially supported ones, and the method refuses post-randomization stratifiers, contradictory tables and solver failures. In a pre-registered simulation (\simCells{} scenarios, \simReps{} replicates each) the confidence set never covered below \uaMinCover{} in the main scenarios, whereas the Wald interval for published subgroup counts covered as little as \waldMinCover{}; the price is conservatism. In RECOVERY and ISIS-2 the analysis shows which subgroup claims the published tables support and which additional table would be informative. The method is implemented in the open-source Python package IONE (Identifiability-Oriented Navigation of Evidence).
+\end{abstract}
+\noindent\textbf{Keywords:} partial identification; aggregate data; subgroup analysis; randomized trials; confidence sets; linear-fractional programming
+
+\section{Introduction}
+A statistically sound randomized trial can still leave a clinician without a decision-relevant answer for the patient in front of them, because the published report describes the subgroup of interest incompletely. Reporting of subgroup analyses is variable \cite{wang2007}, credibility criteria focus on interaction tests and prior plausibility \cite{sun2010}, and modern approaches to heterogeneity of treatment effect assume access to individual participant data \cite{kent2020}. Readers of a published paper see tables: overall arm totals, baseline characteristics by arm, and sometimes event counts or ratio estimates by subgroup.
+
+Two distinct questions arise. First, which values of the subgroup-specific effect are compatible with the published margins if those margins were known without error? This is a partial-identification question \cite{manski2003} of the type studied for aggregate data in econometrics and ecological inference \cite{cross2002,king1997,moon2026} and for incomplete randomized data \cite{horowitz2000}. Second, the published margins are finite-sample estimates, so a statement that is sign-stable over the identified set computed from point counts need not be supported once sampling variability is acknowledged. Inference for partially identified parameters \cite{imbens2004,stoye2009,chh2007,romano2010,kline2016} is well developed but typically asymptotic and rarely packaged for the reporting patterns of clinical trials. General computational frameworks for discrete causal bounds \cite{duarte2023,sachs2023,balke1997} can encode such problems but require the analyst to translate a trial table into a causal model.
+
+This paper makes three contributions. (i) A single exact formulation covers any mixture of published items for any union of $K\ge2$ baseline strata, with an identification-only output and an uncertainty-aware output that are labelled differently and never merged. (ii) A finite-sample confidence set based on projecting exact binomial intervals \cite{clopper1934}, with automatic detection of exactly reconstructable subgroup counts. (iii) A pre-registered simulation study and reanalyses of two landmark trials showing where the approach is and is not informative. The software is a thin, tested layer over standard linear programming \cite{huangfu2018,scipy2020}; its value lies in safe, traceable use, not in new optimisation methods.
+
+\section{Setting and estimand}
+Consider a two-arm randomized trial with arms $a\in\{0,1\}$ (control, treatment) of sizes $n_0,n_1$, a binary adverse outcome $Y$ and a baseline stratifier $X$ with mutually exclusive categories $\{1,\dots,K\}$; several categorical stratifiers are handled by taking their joint cells as strata. Let $r_{asy}=P(X=s,Y=y\mid A=a)$. Randomization implies that the stratum distribution $q_s=\sum_y r_{asy}$ is the same in both arms. For a target set of strata $T$ the estimand is the stratum-specific risk difference
+\begin{equation}
+\theta=\frac{\sum_{s\in T}r_{1s1}}{\sum_{s\in T}q_s}-\frac{\sum_{s\in T}r_{0s1}}{\sum_{s\in T}q_s},\label{eq:theta}
+\end{equation}
+a crude (unadjusted) contrast in the trial population; $\theta<0$ means lower event risk with treatment. A published \emph{item} is one of: a stratum-set size $n_{aS}\sim\mathrm{Bin}(n_a,\sum_{s\in S}q_s)$; an event count $e_{aS}\sim\mathrm{Bin}(n_a,\sum_{s\in S}r_{as1})$; or a conditional risk $e_{aS}\mid n_{aS}\sim\mathrm{Bin}(n_{aS},\pi_{aS})$ with $\pi_{aS}=\sum_{s\in S}r_{as1}/\sum_{s\in S}q_s$. Information levels used throughout are L1 (arm totals only), L2 (L1 plus stratum sizes), PART (L2 plus event counts in some non-target strata), SUB (L2 plus event counts in all non-target strata, so that target counts follow by subtraction) and L3 (target-stratum counts). Table~\ref{tab:ledger} separates the uncertainty layers; the method addresses only the first two.
+
+\begin{table}[t]\centering\small
+\caption{Uncertainty layers and what the method addresses.}\label{tab:ledger}
+\begin{tabular}{p{4.6cm}p{5.4cm}p{3.6cm}}\toprule
+Layer & Source & Addressed\\\midrule
+Partial identification & items not reported & yes (identified set)\\
+Sampling & finite counts & yes (confidence set)\\
+Transport/exchangeability & target patients differ from trial & no (simulated as failure)\\
+Effect modification within $T$ & unmeasured modifiers & no\\
+Utility and decision & preferences, harms, costs & no\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Methods}
+\subsection{Exact identified set}
+Every item constrains $r$ linearly: sizes and event counts directly, conditional risks after multiplying through by the stratum-set size. With the published proportions imposed as equalities, the target risk in each arm is a ratio of linear functions of $r$ over a polytope. The Charnes--Cooper substitution $z=tr$, $t=1/\sum_{s\in T}(r_{as0}+r_{as1})$ turns each bound into a linear program with $4K+1$ variables; the identified interval for the sample-level contrast is the difference of the arm-wise extrema. This output carries no sampling uncertainty and is labelled IDENTIFICATION\_ONLY. For complete stratum sizes and partial event reporting it coincides with the closed forms $\max(0,E-\sum_{U}n_s)/n_t$ and $\min(n_t,E)/n_t$, which serve as independent test oracles together with integer enumeration of small tables.
+
+\subsection{Finite-sample projection confidence set}
+Let $m$ be the number of published items and $[L_j,U_j]$ the exact Clopper--Pearson interval at level $\alpha/m$ for item $j$. Define
+\begin{equation}
+C_\alpha=\Bigl\{\theta(r):\ r\ge0,\ \textstyle\sum_{s,y}r_{asy}=1,\ q_s \text{ common to both arms},\ L_j\le f_j(r)\le U_j,\ j=1,\dots,m\Bigr\},\label{eq:cs}
+\end{equation}
+where $f_j$ is the population value of item $j$. Its endpoints are again two linear programs after the Charnes--Cooper transformation, now with both arms coupled through randomization. By Bonferroni's inequality \cite{bonferroni_dunn1961} all $m$ intervals cover simultaneously with probability at least $1-\alpha$, whatever the dependence between items (items from the same arm are multinomially dependent), and on that event the true $r$ is feasible, so $C_\alpha$ contains the population identified set and in particular $\theta$. The guarantee is finite-sample and requires neither point identification nor regularity; zero counts and boundary probabilities are handled exactly by the Clopper--Pearson construction. When the report determines both target counts exactly---L3, or SUB by subtraction---the method detects this from the identification step and uses the two-item Bonferroni--Clopper--Pearson difference, which has the same guarantee with $m=2$. If $C_\alpha$ excludes a threshold $\delta$ (default 0) the status is INFERENTIALLY\_SUPPORTED\_NEGATIVE or \_POSITIVE; otherwise AMBIGUOUS.
+
+\subsection{Refusals and ratio summaries}
+Post-randomization stratifiers return UNSUPPORTED, mutually contradictory items INFEASIBLE, and any non-optimal solver status SOLVER\_FAILURE; no sign statement is made in these cases. Many trials report subgroup odds or risk ratios rather than counts. Within a stratum the signs of the risk difference, risk ratio and odds ratio coincide, so a reported ratio interval can support a sign statement; the magnitude of the risk difference cannot be recovered without the stratum baseline risk and is returned as UNSUPPORTED. This is a limitation of the input format, not evidence that the report is uninformative.
+
+\section{Simulation study}
+The protocol was fixed and committed before the full run (ADEMP structure \cite{morris2019}; Supplementary file 04). The main block is a full factorial over $K\in\{2,3\}$, allocation 1:1 or 2:1, $N\in\{300,3000\}$, target prevalence 0.10 or 0.40, control risk 0.05 or 0.25 in the target stratum (higher in other strata), and three effect patterns: null, homogeneous risk ratio 0.75, and direction reversal (risk ratio 1.3 in the target stratum, 0.7 elsewhere), giving \simMainCells{} scenarios. Two misspecification blocks of eight scenarios each simulate a hidden modifier whose distribution differs between trial and target population (transport failure) and broken randomization. Each scenario has \simReps{} replicates; all methods are applied to the same simulated tables. Comparators are the identification-only output, the projection without the reconstruction shortcut, and the Wald and Newcombe hybrid-score intervals \cite{newcombe1998} on published or reconstructed target counts.
+
+Table~\ref{tab:sim} summarises the main block. The projection set covered $\theta$ in at least \uaMinCover{} of replicates in every scenario and level, and contained the population identified set in at least \uaMinCoverIdset{}; its largest false sign-declaration rate was \uaMaxFalseSign{}. Reading the identification-only output as if it were inferential is unsafe: at L3, where it reduces to the observed difference, its mean coverage was \idLThreeMeanCover{} and its false sign-declaration rate reached \idLThreeMaxFalseSign{}. The Wald interval had minimum coverage \waldMinCover{} and fell clearly below nominal in \waldCellsBelow{} of \waldCellsTotal{} L3 scenarios; the Newcombe interval had minimum coverage \newMinCover{}. Conservatism is the price of the finite-sample guarantee: at L3 the mean width was \uaWidthLThree{} for the projection set against \widthNewLThree{} for Newcombe and \widthWaldLThree{} for Wald, and the proportion of correct sign declarations under a non-null effect was \uaPowerLThree{} against \powerNewLThree{} and \powerWaldLThree{}. The reconstruction shortcut matters: at SUB the raw projection over all items had mean width \widthRawSUB{} against \uaWidthSUB{} with the shortcut (Figure~\ref{fig:sim}). Without target event counts the sets were rarely informative (mean width \uaWidthLTwo{} at L2), and partial reporting (PART) narrowed them only modestly (Figure~\ref{fig:width}). No solver failures or abstentions occurred in the main block (maximum abstention rate \uaAbstain{}); a call took \uaMsMean{} ms on average.
+
+Under transport failure every method targets the trial population, so coverage of the target-population effect can collapse (minimum \transportUaMinCover{} for the projection set and \transportWaldMinCover{} for Wald at L3). Under broken randomization the L3 analysis remains valid for the stratum-specific contrast (minimum coverage \nonrandomUaMinCover{}), whereas the randomization restriction used at lower levels is violated; such tables are flagged as incompatible rather than given a confident answer only when the violation is large.
+
+\begin{table}[t]\centering\scriptsize
+\caption{Main simulation block: performance by information level and method across scenarios (\simReps{} replicates per scenario; MCSE of a coverage near 0.95 is about 0.007).}\label{tab:sim}
+\input{generated/table_sim.tex}
+\end{table}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{generated/fig2_sim_l3.pdf}
+\caption{Per-scenario coverage of $\theta$ (left) and mean width (right) at L3, main block. Dashed line: nominal 0.95.}\label{fig:sim}
+\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.66\textwidth]{generated/fig3_sim_width.pdf}
+\caption{Mean width of the 95\% projection set by information level, trial size and target prevalence (main block).}\label{fig:width}
+\end{figure}
+
+\section{Applications}
+\subsection{RECOVERY: dexamethasone by respiratory support}
+RECOVERY \cite{recovery2021} reported stratum sizes in its baseline table and 28-day mortality percentages by respiratory support at randomization; the integer event counts were recovered uniquely from these percentages and the arm totals (data ledger, Supplementary file 07). Because L3 counts are published, the L1, L2, PART and SUB analyses are deliberate ablations that show what a less complete report would have supported (Table~\ref{tab:rec}, Figure~\ref{fig:rec}). For ventilated patients the published counts support lower mortality with dexamethasone (95\% set \recImvLThreeUaLo{} to \recImvLThreeUaHi{}). For patients receiving oxygen only the observed crude difference is negative, but the finite-sample set (\recOxLThreeUaLo{} to \recOxLThreeUaHi{}) includes zero; the trial's age-adjusted rate ratio, which uses information not in the crude table, excluded one, and the two must not be conflated. For patients without oxygen the set (\recNoLThreeUaLo{} to \recNoLThreeUaHi{}) includes zero, so neither benefit nor harm is established by the published crude counts. With stratum sizes alone (L2) the no-oxygen set spans essentially the whole range, while adding event counts for the other two strata (SUB) recovers the L3 answer exactly: a single additional reportable table row turns an uninformative report into the published one.
+
+\begin{table}[t]\centering\scriptsize
+\caption{RECOVERY: identified sets and 95\% projection sets of the crude stratum risk difference of 28-day death by information level. L1--SUB are deliberate ablations; L3 is published.}\label{tab:rec}
+\input{generated/table_recovery.tex}
+\end{table}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{generated/fig1_recovery_ladder.pdf}
+\caption{RECOVERY information ladder. Red: identification-only set (diamond if a point); blue: 95\% projection confidence set.}\label{fig:rec}
+\end{figure}
+
+\subsection{ISIS-2: time from symptom onset}
+ISIS-2 \cite{isis2_1988} reported odds reductions with standard deviations by time from onset (0--4, 5--12, 13--24 hours) for streptokinase, aspirin and their combination, but not arm-by-stratum counts in the archived abstract. These summaries are subgroup information. Using the sign path, \isisSupported{} of \isisTotal{} stratum-comparisons support lower odds of vascular death (normal approximation on the published scale, no multiplicity adjustment); for streptokinase alone and aspirin alone at 13--24 hours the interval includes zero. The magnitude on the risk-difference scale is not identified from these summaries without stratum baseline risks.
+
+\subsection{Refusal: a post-randomization subgroup}
+The WHO REACT meta-analysis \cite{react2020} reported serious adverse events by arm. Stratifying the mortality effect by such a post-randomization variable does not define a randomized comparison, and the software returns UNSUPPORTED.
+
+\section{Discussion}
+The analysis separates two statements that are often merged: what published margins would imply if known exactly, and what the observed counts support. The second is what a clinician needs. The projection construction is deliberately simple and valid in small samples with zero counts; its conservatism, quantified above, is the main limitation, and sharper finite-sample or asymptotic procedures \cite{imbens2004,stoye2009,romano2010} could be substituted within the same formulation. The applications show that the method's practical value lies mainly in (a) preventing over-reading of crude subgroup differences and identification-only bounds and (b) identifying which additional reportable table would change the answer; it rarely produces a decisive answer from incomplete reports. Further limitations: binary outcomes only; crude, not covariate-adjusted, contrasts; ratio inputs give signs only; no transport to populations differing from the trial \cite{pearl2014}; and no treatment recommendation follows from a sign statement. The software is available at \url{https://github.com/bougtoir/ione-stratification-framework} under the MIT license; it uses NumPy and SciPy \cite{numpy2020,scipy2020}.
+
+\section*{Data availability}
+All data are published aggregate counts; archived source files, an acquisition ledger with SHA-256 checksums and the extraction code are in the repository.
+
+\section*{Disclosure statement}
+The author reports there are no competing interests to declare.
+
+\section*{Funding}
+No specific funding was received for this work.
+
+\bibliographystyle{unsrtnat}
+\bibliography{ione_jas}
+\end{document}
