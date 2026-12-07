@@ -1,0 +1,132 @@
+"""Tests for ione.inference against independent closed-form references
+(written without the LP) and against brute-force enumeration."""
+import itertools
+import math
+
+import pytest
+
+from ione.inference import (Item, Status, TableSpec, clopper_pearson,
+                            identification_bounds, projection_confidence_set,
+                            ratio_sign, spec_from_counts)
+
+SIZES = [[683, 2604, 1034], [324, 1279, 501]]     # RECOVERY: IMV, O2, noO2
+EVENTS = [[283, 682, 145], [95, 298, 89]]
+
+
+def closed_form_arm(sizes, events, reported, k):
+    """Bounds on events/size in stratum k when all sizes are known, event
+    counts are reported for strata in ``reported`` and the arm total is known."""
+    if k in reported:
+        return events[k] / sizes[k], events[k] / sizes[k]
+    rem = sum(events) - sum(events[s] for s in reported)
+    other = sum(sizes[s] for s in range(len(sizes)) if s not in reported and s != k)
+    return max(0, rem - other) / sizes[k], min(sizes[k], rem) / sizes[k]
+
+
+@pytest.mark.parametrize("reported", [(), (0,), (1,), (0, 1)])
+@pytest.mark.parametrize("k", [0, 1, 2])
+def test_identification_matches_closed_form(reported, k):
+    rep = dict(totals=True, sizes=True, events_of=tuple(s for s in reported if s != k))
+    sp = spec_from_counts(SIZES, EVENTS, rep, (k,))
+    r = identification_bounds(sp)
+    lo0, hi0 = closed_form_arm(SIZES[0], EVENTS[0], rep["events_of"], k)
+    lo1, hi1 = closed_form_arm(SIZES[1], EVENTS[1], rep["events_of"], k)
+    assert r.lo == pytest.approx(lo1 - hi0, abs=1e-9)
+    assert r.hi == pytest.approx(hi1 - lo0, abs=1e-9)
+
+
+def test_l3_point_identified_crude_rd():
+    sp = spec_from_counts(SIZES, EVENTS, dict(sizes=True, events_of=(2,)), (2,))
+    r = identification_bounds(sp)
+    rd = 89 / 501 - 145 / 1034
+    assert r.lo == pytest.approx(rd) and r.hi == pytest.approx(rd)
+    assert r.status is Status.IDENTIFICATION_ONLY_POSITIVE
+    assert r.level is None
+
+
+def test_projection_l3_only_equals_bonferroni_cp_difference():
+    items = [Item("risk", 1, (2,), 89, 501), Item("risk", 0, (2,), 145, 1034)]
+    sp = TableSpec(3, (4321, 2104), items, (2,))
+    r = projection_confidence_set(sp, alpha=0.05)
+    l1, h1 = clopper_pearson(89, 501, 0.025)
+    l0, h0 = clopper_pearson(145, 1034, 0.025)
+    assert r.lo == pytest.approx(l1 - h0, abs=1e-7)
+    assert r.hi == pytest.approx(h1 - l0, abs=1e-7)
+    assert r.status is Status.AMBIGUOUS
+
+
+def test_projection_contains_identified_set():
+    for rep in (dict(totals=True, sizes=True),
+                dict(totals=True, sizes=True, events_of=(0,)),
+                dict(totals=True, sizes=True, events_of=(0, 1))):
+        sp = spec_from_counts(SIZES, EVENTS, rep, (2,))
+        a, b = identification_bounds(sp), projection_confidence_set(sp)
+        assert b.lo <= a.lo + 1e-9 and a.hi <= b.hi + 1e-9
+
+
+def test_randomization_restriction_never_widens():
+    sp = spec_from_counts(SIZES, EVENTS, dict(totals=True, sizes=True, events_of=(0,)), (2,))
+    a = projection_confidence_set(sp, randomized=True)
+    b = projection_confidence_set(sp, randomized=False)
+    assert b.lo <= a.lo + 1e-9 and a.hi <= b.hi + 1e-9
+
+
+def brute_force_arm(sizes, total, k):
+    """Enumerate integer event allocations consistent with the arm total."""
+    vals = []
+    for e in itertools.product(*[range(n + 1) for n in sizes]):
+        if sum(e) == total:
+            vals.append(e[k] / sizes[k])
+    return min(vals), max(vals)
+
+
+@pytest.mark.parametrize("sizes,total", [((3, 4, 2), 5), ((5, 1, 3), 1), ((2, 2, 2), 6), ((4, 3), 0)])
+def test_identification_matches_integer_enumeration(sizes, total):
+    K = len(sizes)
+    events = [0] * K
+    events[0] = min(total, sizes[0]); rest = total - events[0]
+    for s in range(1, K):
+        events[s] = min(rest, sizes[s]); rest -= events[s]
+    sp = spec_from_counts([list(sizes), list(sizes)], [events, events],
+                          dict(totals=True, sizes=True), (K - 1,))
+    r = identification_bounds(sp)
+    lo, hi = brute_force_arm(sizes, total, K - 1)
+    assert r.arm_bounds[1][0] == pytest.approx(lo) and r.arm_bounds[1][1] == pytest.approx(hi)
+
+
+def test_zero_events_and_boundary():
+    sizes = [[50, 950], [50, 950]]
+    events = [[0, 10], [0, 12]]
+    sp = spec_from_counts(sizes, events, dict(sizes=True, events_of=(0,)), (0,))
+    r = projection_confidence_set(sp)
+    assert r.status is Status.AMBIGUOUS and r.lo < 0 < r.hi
+    assert identification_bounds(sp).lo == 0.0
+
+
+def test_inconsistent_report_is_infeasible():
+    items = [Item("events", 1, (0, 1), 10, 100), Item("size", 1, (0,), 5, 100),
+             Item("risk", 1, (1,), 0, 95), Item("risk", 1, (0,), 0, 5),
+             Item("events", 0, (0, 1), 10, 100)]
+    r = identification_bounds(TableSpec(2, (100, 100), items, (0,)))
+    assert r.status is Status.INFEASIBLE and math.isnan(r.lo)
+
+
+def test_post_treatment_stratifier_unsupported():
+    sp = spec_from_counts(SIZES, EVENTS, dict(sizes=True, events_of=(2,)), (2,),
+                          stratifier_timing="post_randomization")
+    assert identification_bounds(sp).status is Status.UNSUPPORTED
+    assert projection_confidence_set(sp).status is Status.UNSUPPORTED
+
+
+def test_ratio_sign_only():
+    out = ratio_sign(21, 12)
+    assert out["status"] is Status.AMBIGUOUS and out["rd_magnitude"] == "UNSUPPORTED"
+    assert ratio_sign(35, 6)["status"] is Status.INFERENTIALLY_SUPPORTED_NEGATIVE
+
+
+def test_k4_target_union_of_strata():
+    sizes = [[100, 200, 300, 400], [100, 200, 300, 400]]
+    events = [[10, 30, 60, 100], [8, 20, 66, 90]]
+    sp = spec_from_counts(sizes, events, dict(sizes=True, events_of=(0, 1)), (0, 1))
+    r = identification_bounds(sp)
+    assert r.lo == pytest.approx(28 / 300 - 40 / 300)
