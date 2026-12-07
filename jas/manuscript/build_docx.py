@@ -11,7 +11,7 @@ for kind, pre in (("fig", "Figure"), ("tab", "Table")):
     for i, lab in enumerate(labs, 1):
         tex = tex.replace(f"{pre}~\\ref{{{lab}}}", f"{pre} {i}")
         tex = re.sub(r"\\caption\{([^\n]*?)\}\\label\{" + re.escape(lab) + r"\}", lambda m: "\\caption{" + f"{pre} {i}. " + m.group(1) + "}", tex)
-tex = re.sub(r"\\begin\{table\}\[t\]\\centering\\(?:small|scriptsize)\n\\caption\{([^\n]*)\}\n(.*?)\\end\{table\}",
+tex = re.sub(r"\\begin\{table\}\[[tp]\]\\centering\\(?:small|scriptsize)\n\\caption\{([^\n]*)\}\n(.*?)\\end\{table\}",
              lambda m: "\\noindent\\textbf{" + m.group(1).split(". ", 1)[0] + ".} " + m.group(1).split(". ", 1)[1] + "\n\n" + m.group(2), tex, flags=re.S)
 tex = re.sub(r"\\includegraphics\[[^\]]*\]\{generated/([^}]+)\.pdf\}", r"\\includegraphics{generated/\1.png}", tex)
 tex = re.sub(r"\\label\{eq:[^}]+\}", "", tex).replace("\\textstyle", "")

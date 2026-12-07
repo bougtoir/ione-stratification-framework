@@ -141,3 +141,13 @@ def test_cli_infer_json(tmp_path, capsys):
     assert out["identification_only"]["status"] == "IDENTIFICATION_ONLY_POSITIVE"
     assert out["uncertainty_aware"]["status"] == "AMBIGUOUS"
     assert out["reconstructed_target_counts"] == [[145, 1034], [89, 501]]
+
+
+def test_solver_failure_abstains(monkeypatch):
+    import ione.inference as inf
+    from types import SimpleNamespace
+    spec = inf.spec_from_counts([[100, 50], [100, 50]], [[10, 8], [12, 4]],
+                                dict(sizes=True, totals=True), target=[1])
+    monkeypatch.setattr(inf, "linprog", lambda *a, **k: SimpleNamespace(status=4, x=None, fun=None))
+    assert inf.identification_bounds(spec).status == inf.Status.SOLVER_FAILURE
+    assert inf.projection_confidence_set(spec, 0.05).status == inf.Status.SOLVER_FAILURE

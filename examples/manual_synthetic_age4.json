@@ -1,0 +1,159 @@
+{
+ "name": "SYNTHETIC age example, SUB",
+ "strata": [
+  "<50",
+  "50-64",
+  "65-79",
+  ">=80"
+ ],
+ "target": [
+  ">=80"
+ ],
+ "arm_n": {
+  "control": 500,
+  "treatment": 500
+ },
+ "stratifier_timing": "baseline",
+ "event_label": "death",
+ "source": "SYNTHETIC example for the manual; not real data",
+ "items": [
+  {
+   "kind": "events",
+   "arm": "control",
+   "strata": [
+    "<50",
+    "50-64",
+    "65-79",
+    ">=80"
+   ],
+   "count": 58,
+   "label": "control total deaths"
+  },
+  {
+   "kind": "size",
+   "arm": "control",
+   "strata": [
+    "<50"
+   ],
+   "count": 150,
+   "label": "control n <50"
+  },
+  {
+   "kind": "size",
+   "arm": "control",
+   "strata": [
+    "50-64"
+   ],
+   "count": 160,
+   "label": "control n 50-64"
+  },
+  {
+   "kind": "size",
+   "arm": "control",
+   "strata": [
+    "65-79"
+   ],
+   "count": 130,
+   "label": "control n 65-79"
+  },
+  {
+   "kind": "risk",
+   "arm": "control",
+   "strata": [
+    "<50"
+   ],
+   "count": 6,
+   "denom": 150,
+   "label": "control deaths <50"
+  },
+  {
+   "kind": "risk",
+   "arm": "control",
+   "strata": [
+    "50-64"
+   ],
+   "count": 13,
+   "denom": 160,
+   "label": "control deaths 50-64"
+  },
+  {
+   "kind": "risk",
+   "arm": "control",
+   "strata": [
+    "65-79"
+   ],
+   "count": 21,
+   "denom": 130,
+   "label": "control deaths 65-79"
+  },
+  {
+   "kind": "events",
+   "arm": "treatment",
+   "strata": [
+    "<50",
+    "50-64",
+    "65-79",
+    ">=80"
+   ],
+   "count": 43,
+   "label": "treatment total deaths"
+  },
+  {
+   "kind": "size",
+   "arm": "treatment",
+   "strata": [
+    "<50"
+   ],
+   "count": 148,
+   "label": "treatment n <50"
+  },
+  {
+   "kind": "size",
+   "arm": "treatment",
+   "strata": [
+    "50-64"
+   ],
+   "count": 158,
+   "label": "treatment n 50-64"
+  },
+  {
+   "kind": "size",
+   "arm": "treatment",
+   "strata": [
+    "65-79"
+   ],
+   "count": 134,
+   "label": "treatment n 65-79"
+  },
+  {
+   "kind": "risk",
+   "arm": "treatment",
+   "strata": [
+    "<50"
+   ],
+   "count": 5,
+   "denom": 148,
+   "label": "treatment deaths <50"
+  },
+  {
+   "kind": "risk",
+   "arm": "treatment",
+   "strata": [
+    "50-64"
+   ],
+   "count": 10,
+   "denom": 158,
+   "label": "treatment deaths 50-64"
+  },
+  {
+   "kind": "risk",
+   "arm": "treatment",
+   "strata": [
+    "65-79"
+   ],
+   "count": 16,
+   "denom": 134,
+   "label": "treatment deaths 65-79"
+  }
+ ]
+}

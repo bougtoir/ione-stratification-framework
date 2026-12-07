@@ -1,6 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[a4paper,margin=2.5cm]{geometry}
 \usepackage[T1]{fontenc}
+\input{glyphtounicode}\pdfgentounicode=1
 \usepackage{amsmath,amssymb,booktabs,graphicx,setspace,xurl}
 \usepackage[hidelinks]{hyperref}
 \usepackage[numbers,sort&compress]{natbib}
@@ -111,16 +112,29 @@ Utility and decision & preferences, harms, costs & no\\\bottomrule
 \clearpage
 \begin{figure}[p]\centering
 \includegraphics[width=\textwidth]{generated/fig_recovery_ladder.pdf}
-\caption{RECOVERY information ladder. Red: identification-only set (diamond if a point); blue: 95\% projection confidence set.}\label{fig:rec}
+\refstepcounter{figure}\label{fig:rec}
+
+\medskip Figure \thefigure
 \end{figure}
 \clearpage
 \begin{figure}[p]\centering
 \includegraphics[width=\textwidth]{generated/fig_sim_l3.pdf}
-\caption{Per-scenario coverage of $\theta$ (left) and mean width (right) at L3, main simulation block. Dashed line: nominal 0.95.}\label{fig:sim}
+\refstepcounter{figure}\label{fig:sim}
+
+\medskip Figure \thefigure
 \end{figure}
 \clearpage
 \begin{figure}[p]\centering
 \includegraphics[width=0.66\textwidth]{generated/fig_sim_width.pdf}
-\caption{Mean width of the 95\% projection set by information level, trial size and target prevalence (main simulation block).}\label{fig:width}
+\refstepcounter{figure}\label{fig:width}
+
+\medskip Figure \thefigure
 \end{figure}
+\clearpage
+\section*{Figure captions}
+\noindent\textbf{Figure \ref{fig:rec}.} RECOVERY information ladder. Red: identification-only set (diamond if a point); blue: 95\% projection confidence set.
+
+\noindent\textbf{Figure \ref{fig:sim}.} Per-scenario coverage of $\theta$ (left) and mean width (right) at L3, main simulation block. Dashed line: nominal 0.95.
+
+\noindent\textbf{Figure \ref{fig:width}.} Mean width of the 95\% projection set by information level, trial size and target prevalence (main simulation block).
 \end{document}

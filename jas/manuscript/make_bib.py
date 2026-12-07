@@ -13,6 +13,7 @@ for k, m in meta.items():
     groups = {"recovery2021": "{The RECOVERY Collaborative Group}",
               "react2020": "{WHO Rapid Evidence Appraisal for COVID-19 Therapies (REACT) Working Group}"}
     people = [(f, g) for f, g in m["authors"] if f]
+    people = people[:6] + [("others", "")] if len(people) > 6 else people
     auth = groups.get(k) or " and ".join(f"{f}, {g}" if g else f for f, g in people)
     if k == "isis2_1988":
         auth = "{ISIS-2 (Second International Study of Infarct Survival) Collaborative Group}"
