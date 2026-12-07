@@ -1,0 +1,18 @@
+claim_id,manuscript_claim,evidence_file,generated_by,status
+C1,Exact identified set via Charnes-Cooper LP for any K>=2 and any item pattern,ione/inference.py; tests/test_inference.py (closed form + enumeration oracles),pytest,supported
+C2,Projection set has finite-sample coverage >= 1-alpha of population identified set,03_ESTIMAND_AND_INFERENCE_SPEC.md (Bonferroni argument); simulation cover_id,run_sim.py + summarise.py,supported (theory + simulation)
+C3,Minimum simulated coverage of projection set (\uaMinCover),jas/results/sim/06_FULL_SIMULATION_RESULTS.csv,build_assets.py macro,supported
+C4,Wald minimum coverage (\waldMinCover) and cells clearly below nominal,same,build_assets.py macro,supported
+C5,Projection set is substantially conservative (width and correct-sign rate vs Newcombe),same,build_assets.py macro,supported; reported as limitation
+C6,PART narrows identification-only set but hardly the confidence set (negative result),same (K=3 cells),build_assets.py macro,supported
+C7,Transport failure collapses coverage for all methods,same (transport block),build_assets.py macro,supported
+C8,Broken randomization at L2 leads to INFEASIBLE/abstention,same (nonrandom block abstain),build_assets.py macro,supported
+C9,RECOVERY counts recovered uniquely from percentages and arm totals,jas/real/real_data.py; data/raw/recovery_PMC7383595_fulltext.xml,real_data.py,supported
+C10,RECOVERY IMV supported negative; O2 and noO2 ambiguous at L3 (crude),jas/results/real_analyses.csv,real_data.py,supported
+C11,RECOVERY SUB recovers L3 answer; L2 uninformative for noO2,jas/results/real_analyses.csv,real_data.py,supported
+C12,RECOVERY oxygen-only rate ratio 0.82 (0.72-0.94) quoted from the trial,data/raw/recovery_PMC7383595_fulltext.xml,source text,verified quotation
+C13,ISIS-2: 7 of 9 stratum comparisons sign-supported; 13-24 h SK alone and aspirin alone ambiguous,data/raw/isis2_pubmed_2899772.xml; jas/results/real_analyses.csv,real_data.py,supported (normal approximation; no multiplicity adjustment)
+C14,REACT post-randomization stratifier returns UNSUPPORTED,tests/test_inference.py::test_post_treatment_stratifier_unsupported; data/raw/react_europepmc_search_32876694.json,pytest,supported (abstract-level source only)
+C15,Not new optimisation methods; contribution is safe traceable use,02_JAS_FIT_AND_CLOSEST_PRIOR_MATRIX.md,author assessment,honest scope statement
+C16,Protocol fixed before full run,git commits c5440e3 and cbc1fc1 precede results commit,git log,supported
+C17,No treatment recommendation; no CATE identification; trial population only,manuscript Discussion; 03 spec non-claims,—,non-claim
