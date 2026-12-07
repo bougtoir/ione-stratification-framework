@@ -253,7 +253,8 @@ def identification_bounds(spec: TableSpec, delta: float = 0.0) -> SetResult:
 
 def projection_confidence_set(spec: TableSpec, alpha: float = 0.05,
                               delta: float = 0.0,
-                              randomized: bool = True) -> SetResult:
+                              randomized: bool = True,
+                              reconstruct: bool = True) -> SetResult:
     """Bonferroni-Clopper-Pearson projection confidence set for theta."""
     why = spec.check()
     if why:
@@ -262,10 +263,26 @@ def projection_confidence_set(spec: TableSpec, alpha: float = 0.05,
     if m == 0:
         return SetResult(_verdict(-1.0, 1.0, delta, True), -1.0, 1.0,
                          1 - alpha, "no reported items: trivial set")
+    if reconstruct:
+        rec = reconstructed_counts(spec)
+        if rec is not None:
+            (e0, n0), (e1, n1) = rec
+            l0, h0 = clopper_pearson(e0, n0, alpha / 2)
+            l1, h1 = clopper_pearson(e1, n1, alpha / 2)
+            lo, hi = l1 - h0, h1 - l0
+            return SetResult(_verdict(lo, hi, delta, True), lo, hi, 1 - alpha,
+                             "target counts reconstructed exactly from the "
+                             "report; Bonferroni-Clopper-Pearson over 2 arms",
+                             ((l0, h0), (l1, h1)))
     ints = [clopper_pearson(it.count, it.denom, alpha / m) for it in spec.items]
     if not randomized:
         return _separable(spec, ints, delta, 1 - alpha,
                           f"projection, Bonferroni over {m} items, arm-specific strata")
+    return _project(spec, ints, delta, 1 - alpha,
+                    f"projection, Bonferroni over {m} items, randomized strata")
+
+
+def _project(spec, ints, delta, level, label):
     K = spec.n_strata
     A_ub, b_ub = [], []
     for it, (lo, hi) in zip(spec.items, ints):
@@ -278,7 +295,6 @@ def projection_confidence_set(spec: TableSpec, alpha: float = 0.05,
         row[_idx(K, 0, s, 0)] = row[_idx(K, 0, s, 1)] = -1.0
         A_eq.append(row); b_eq.append(0.0)
     lo, hi, st = _cc_solve(K, A_ub, b_ub, A_eq, b_eq, (1, 0), spec.target)
-    level = 1 - alpha
     if st == "infeasible":
         return SetResult(Status.INFEASIBLE, math.nan, math.nan, level,
                          "no population distribution is compatible with all "
@@ -286,8 +302,55 @@ def projection_confidence_set(spec: TableSpec, alpha: float = 0.05,
     if st != "ok":
         return SetResult(Status.SOLVER_FAILURE, math.nan, math.nan, level,
                          st + "; abstaining")
-    return SetResult(_verdict(lo, hi, delta, True), lo, hi, level,
-                     f"projection, Bonferroni over {m} items, randomized strata")
+    return SetResult(_verdict(lo, hi, delta, level is not None), lo, hi, level, label)
+
+
+def population_identified_set(spec: TableSpec, values) -> SetResult:
+    """Population identified set when each item's population value is known
+    exactly (``values`` aligned with ``spec.items``); randomized strata."""
+    return _project(spec, [(v, v) for v in values], 0.0, None,
+                    "population identified set (known margins)")
+
+
+def target_sizes(spec):
+    """Per-arm target-stratum counts implied exactly by the report, or None."""
+    T = set(spec.target)
+    out = []
+    for a in (0, 1):
+        n = None
+        for it in spec.items:
+            if it.arm == a and it.kind == "risk" and set(it.strata) == T:
+                n = it.denom
+        if n is None:
+            known = {s: it.count for it in spec.items if it.arm == a
+                     and it.kind == "size" and len(it.strata) == 1
+                     for s in it.strata}
+            rest = set(range(spec.n_strata)) - T
+            if T <= set(known):
+                n = sum(known[s] for s in T)
+            elif rest <= set(known):
+                n = spec.arm_n[a] - sum(known[s] for s in rest)
+        out.append(n)
+    return out
+
+
+def reconstructed_counts(spec, tol=1e-7):
+    """((e0, n0), (e1, n1)) if the target-stratum counts are algebraically
+    determined by the report (e.g. L3, or totals minus other strata)."""
+    sizes = target_sizes(spec)
+    if any(n is None or n <= 0 for n in sizes):
+        return None
+    idb = identification_bounds(spec)
+    if idb.status in (Status.UNSUPPORTED, Status.INFEASIBLE, Status.SOLVER_FAILURE):
+        return None
+    out = []
+    for a, n in enumerate(sizes):
+        lo, hi = idb.arm_bounds[a]
+        e = lo * n
+        if hi - lo > tol or abs(e - round(e)) > 1e-6:
+            return None
+        out.append((int(round(e)), n))
+    return tuple(out)
 
 
 # ---------------------------------------------------------------------------

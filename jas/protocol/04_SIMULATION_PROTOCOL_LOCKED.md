@@ -74,3 +74,7 @@ blocks may undercover for every method. All cells are reported; none are dropped
 
 ## Deviation log
 (none at lock)
+- 2026-12-07: the lock commit c5440e3 omitted the already-written working-tree
+  version of `ione/inference.py` (reconstruction shortcut, `population_identified_set`)
+  that the full run imports; it was committed immediately afterwards without
+  modification. No design element of this protocol changed.
