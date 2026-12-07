@@ -1,0 +1,56 @@
+study,target,level,method,lo,hi,status,n_items,note
+RECOVERY,IMV,L1,IONE_ID,-1.000000,1.000000,IDENTIFICATION_ONLY_AMBIGUOUS,2,deliberate ablation (L3 published)
+RECOVERY,IMV,L1,IONE_UA,-1.000000,1.000000,AMBIGUOUS,2,deliberate ablation (L3 published)
+RECOVERY,IMV,L1,IONE_UA_noRecon,-1.000000,1.000000,AMBIGUOUS,2,deliberate ablation (L3 published)
+RECOVERY,IMV,L2,IONE_ID,-1.000000,1.000000,IDENTIFICATION_ONLY_AMBIGUOUS,6,deliberate ablation (L3 published)
+RECOVERY,IMV,L2,IONE_UA,-1.000000,1.000000,AMBIGUOUS,6,deliberate ablation (L3 published)
+RECOVERY,IMV,L2,IONE_UA_noRecon,-1.000000,1.000000,AMBIGUOUS,6,deliberate ablation (L3 published)
+RECOVERY,IMV,PART,IONE_ID,-0.626647,0.567901,IDENTIFICATION_ONLY_AMBIGUOUS,8,deliberate ablation (L3 published)
+RECOVERY,IMV,PART,IONE_UA,-0.953579,0.962218,AMBIGUOUS,8,deliberate ablation (L3 published)
+RECOVERY,IMV,PART,IONE_UA_noRecon,-0.953579,0.962218,AMBIGUOUS,8,deliberate ablation (L3 published)
+RECOVERY,IMV,SUB,IONE_ID,-0.121139,-0.121139,IDENTIFICATION_ONLY_NEGATIVE,10,deliberate ablation (L3 published)
+RECOVERY,IMV,SUB,IONE_UA,-0.220051,-0.018325,INFERENTIALLY_SUPPORTED_NEGATIVE,10,deliberate ablation (L3 published)
+RECOVERY,IMV,SUB,IONE_UA_noRecon,-0.747845,0.563359,AMBIGUOUS,10,deliberate ablation (L3 published)
+RECOVERY,IMV,L3,IONE_ID,-0.121139,-0.121139,IDENTIFICATION_ONLY_NEGATIVE,6,published L3
+RECOVERY,IMV,L3,IONE_UA,-0.220051,-0.018325,INFERENTIALLY_SUPPORTED_NEGATIVE,6,published L3
+RECOVERY,IMV,L3,IONE_UA_noRecon,-0.236714,-0.000332,INFERENTIALLY_SUPPORTED_NEGATIVE,6,published L3
+RECOVERY,O2,L1,IONE_ID,-1.000000,1.000000,IDENTIFICATION_ONLY_AMBIGUOUS,2,deliberate ablation (L3 published)
+RECOVERY,O2,L1,IONE_UA,-1.000000,1.000000,AMBIGUOUS,2,deliberate ablation (L3 published)
+RECOVERY,O2,L1,IONE_UA_noRecon,-1.000000,1.000000,AMBIGUOUS,2,deliberate ablation (L3 published)
+RECOVERY,O2,L2,IONE_ID,-0.426267,0.376857,IDENTIFICATION_ONLY_AMBIGUOUS,6,deliberate ablation (L3 published)
+RECOVERY,O2,L2,IONE_UA,-0.471559,0.436064,AMBIGUOUS,6,deliberate ablation (L3 published)
+RECOVERY,O2,L2,IONE_UA_noRecon,-0.471559,0.436064,AMBIGUOUS,6,deliberate ablation (L3 published)
+RECOVERY,O2,PART,IONE_ID,-0.317588,0.302580,IDENTIFICATION_ONLY_AMBIGUOUS,8,deliberate ablation (L3 published)
+RECOVERY,O2,PART,IONE_UA,-0.383985,0.382487,AMBIGUOUS,8,deliberate ablation (L3 published)
+RECOVERY,O2,PART,IONE_UA_noRecon,-0.383985,0.382487,AMBIGUOUS,8,deliberate ablation (L3 published)
+RECOVERY,O2,SUB,IONE_ID,-0.028910,-0.028910,IDENTIFICATION_ONLY_NEGATIVE,10,deliberate ablation (L3 published)
+RECOVERY,O2,SUB,IONE_UA,-0.074822,0.017886,AMBIGUOUS,10,deliberate ablation (L3 published)
+RECOVERY,O2,SUB,IONE_UA_noRecon,-0.182013,0.119778,AMBIGUOUS,10,deliberate ablation (L3 published)
+RECOVERY,O2,L3,IONE_ID,-0.028910,-0.028910,IDENTIFICATION_ONLY_NEGATIVE,6,published L3
+RECOVERY,O2,L3,IONE_UA,-0.074822,0.017886,AMBIGUOUS,6,published L3
+RECOVERY,O2,L3,IONE_UA_noRecon,-0.082760,0.026129,AMBIGUOUS,6,published L3
+RECOVERY,noO2,L1,IONE_ID,-1.000000,1.000000,IDENTIFICATION_ONLY_AMBIGUOUS,2,deliberate ablation (L3 published)
+RECOVERY,noO2,L1,IONE_UA,-1.000000,1.000000,AMBIGUOUS,2,deliberate ablation (L3 published)
+RECOVERY,noO2,L1,IONE_UA_noRecon,-1.000000,1.000000,AMBIGUOUS,2,deliberate ablation (L3 published)
+RECOVERY,noO2,L2,IONE_ID,-1.000000,0.962076,IDENTIFICATION_ONLY_AMBIGUOUS,6,deliberate ablation (L3 published)
+RECOVERY,noO2,L2,IONE_UA,-1.000000,1.000000,AMBIGUOUS,6,deliberate ablation (L3 published)
+RECOVERY,noO2,L2,IONE_UA_noRecon,-1.000000,1.000000,AMBIGUOUS,6,deliberate ablation (L3 published)
+RECOVERY,noO2,PART,IONE_ID,-0.799807,0.772455,IDENTIFICATION_ONLY_AMBIGUOUS,8,deliberate ablation (L3 published)
+RECOVERY,noO2,PART,IONE_UA,-1.000000,1.000000,AMBIGUOUS,8,deliberate ablation (L3 published)
+RECOVERY,noO2,PART,IONE_UA_noRecon,-1.000000,1.000000,AMBIGUOUS,8,deliberate ablation (L3 published)
+RECOVERY,noO2,SUB,IONE_ID,0.037413,0.037413,IDENTIFICATION_ONLY_POSITIVE,10,deliberate ablation (L3 published)
+RECOVERY,noO2,SUB,IONE_UA,-0.025320,0.102404,AMBIGUOUS,10,deliberate ablation (L3 published)
+RECOVERY,noO2,SUB,IONE_UA_noRecon,-0.324775,0.452230,AMBIGUOUS,10,deliberate ablation (L3 published)
+RECOVERY,noO2,L3,IONE_ID,0.037413,0.037413,IDENTIFICATION_ONLY_POSITIVE,6,published L3
+RECOVERY,noO2,L3,IONE_UA,-0.025320,0.102404,AMBIGUOUS,6,published L3
+RECOVERY,noO2,L3,IONE_UA_noRecon,-0.035942,0.113795,AMBIGUOUS,6,published L3
+ISIS-2,streptokinase 0-4 h,RATIO,ratio_sign,23.240216,46.759784,INFERENTIALLY_SUPPORTED_NEGATIVE,1,percent odds reduction CI (normal approx); RD magnitude UNSUPPORTED
+ISIS-2,streptokinase 5-12 h,RATIO,ratio_sign,2.280252,29.719748,INFERENTIALLY_SUPPORTED_NEGATIVE,1,percent odds reduction CI (normal approx); RD magnitude UNSUPPORTED
+ISIS-2,streptokinase 13-24 h,RATIO,ratio_sign,-2.519568,44.519568,AMBIGUOUS,1,percent odds reduction CI (normal approx); RD magnitude UNSUPPORTED
+ISIS-2,aspirin 0-4 h,RATIO,ratio_sign,11.280252,38.719748,INFERENTIALLY_SUPPORTED_NEGATIVE,1,percent odds reduction CI (normal approx); RD magnitude UNSUPPORTED
+ISIS-2,aspirin 5-12 h,RATIO,ratio_sign,7.280252,34.719748,INFERENTIALLY_SUPPORTED_NEGATIVE,1,percent odds reduction CI (normal approx); RD magnitude UNSUPPORTED
+ISIS-2,aspirin 13-24 h,RATIO,ratio_sign,-2.519568,44.519568,AMBIGUOUS,1,percent odds reduction CI (normal approx); RD magnitude UNSUPPORTED
+ISIS-2,streptokinase+aspirin 0-4 h,RATIO,ratio_sign,37.320288,68.679712,INFERENTIALLY_SUPPORTED_NEGATIVE,1,percent odds reduction CI (normal approx); RD magnitude UNSUPPORTED
+ISIS-2,streptokinase+aspirin 5-12 h,RATIO,ratio_sign,14.360324,49.639676,INFERENTIALLY_SUPPORTED_NEGATIVE,1,percent odds reduction CI (normal approx); RD magnitude UNSUPPORTED
+ISIS-2,streptokinase+aspirin 13-24 h,RATIO,ratio_sign,8.600540,67.399460,INFERENTIALLY_SUPPORTED_NEGATIVE,1,percent odds reduction CI (normal approx); RD magnitude UNSUPPORTED
+WHO REACT,serious adverse event subgroup,-,IONE_ID,nan,nan,UNSUPPORTED,0,stratifier is not a baseline (pre-randomization) characteristic; conditioning on it does not define a randomized comparison
