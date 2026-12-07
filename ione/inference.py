@@ -37,7 +37,7 @@ Two outputs, never conflated:
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, field
+from dataclasses import replace, dataclass, field
 from enum import Enum
 from typing import Sequence
 
@@ -241,11 +241,45 @@ def _separable(spec, intervals, delta, level, label):
                      label, ((b0[0], b0[1]), (b1[0], b1[1])))
 
 
+def _determined_sizes(spec, a):
+    """Stratum sizes of arm ``a`` fixed exactly by single-stratum size items."""
+    known = {it.strata[0]: it.count for it in spec.items if it.arm == a
+             and it.kind == "size" and len(it.strata) == 1}
+    missing = set(range(spec.n_strata)) - set(known)
+    if len(missing) == 1:
+        known[missing.pop()] = spec.arm_n[a] - sum(known.values())
+    return known
+
+
+def _with_implied_sizes(spec):
+    """A ``risk`` item's denominator is a published stratum size; add it as a
+    ``size`` item unless the reported sizes already fix it."""
+    extra = []
+    for a in (0, 1):
+        known = _determined_sizes(spec, a)
+        seen = {tuple(sorted(it.strata)) for it in spec.items
+                if it.arm == a and it.kind == "size"}
+        for it in spec.items:
+            S = tuple(sorted(it.strata))
+            if (it.arm != a or it.kind != "risk" or S in seen
+                    or all(t in known for t in S)):
+                continue
+            seen.add(S)
+            extra.append(Item("size", a, S, it.denom, spec.arm_n[a],
+                              f"{it.label} (implied size)"))
+    if not extra:
+        return spec
+    return replace(spec, items=list(spec.items) + extra)
+
+
 def identification_bounds(spec: TableSpec, delta: float = 0.0) -> SetResult:
-    """Plug-in identified set of the sample stratum risk difference."""
+    """Identified set of the stratum risk difference when the population
+    margins equal the observed sample proportions (continuous relaxation;
+    not restricted to integer-realizable tables)."""
     why = spec.check()
     if why:
         return SetResult(Status.UNSUPPORTED, math.nan, math.nan, None, why)
+    spec = _with_implied_sizes(spec)
     point = [(it.count / it.denom,) * 2 for it in spec.items]
     return _separable(spec, point, delta, None,
                       "identification only (plug-in sample proportions)")
@@ -259,6 +293,11 @@ def projection_confidence_set(spec: TableSpec, alpha: float = 0.05,
     why = spec.check()
     if why:
         return SetResult(Status.UNSUPPORTED, math.nan, math.nan, 1 - alpha, why)
+    spec = _with_implied_sizes(spec)
+    if spec.items and identification_bounds(spec).status == Status.INFEASIBLE:
+        return SetResult(Status.INFEASIBLE, math.nan, math.nan, 1 - alpha,
+                         "observed counts are mutually inconsistent "
+                         "(reporting error); no inference")
     m = len(spec.items)
     if m == 0:
         return SetResult(_verdict(-1.0, 1.0, delta, True), -1.0, 1.0,

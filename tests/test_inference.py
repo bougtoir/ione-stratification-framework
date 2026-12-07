@@ -151,3 +151,24 @@ def test_solver_failure_abstains(monkeypatch):
     monkeypatch.setattr(inf, "linprog", lambda *a, **k: SimpleNamespace(status=4, x=None, fun=None))
     assert inf.identification_bounds(spec).status == inf.Status.SOLVER_FAILURE
     assert inf.projection_confidence_set(spec, 0.05).status == inf.Status.SOLVER_FAILURE
+
+
+def test_risk_denominator_used_as_stratum_size():
+    import ione.inference as inf
+    # sizes only via risk denominators; target = stratum 1 via subtraction
+    items = []
+    for a, (n, e_tot, n0, e0) in enumerate([(200, 30, 120, 10), (200, 20, 120, 12)]):
+        items.append(inf.Item("events", a, (0, 1), e_tot, n))
+        items.append(inf.Item("risk", a, (0,), e0, n0))
+    spec = inf.TableSpec(2, (200, 200), items, (1,))
+    r = inf.identification_bounds(spec)
+    assert r.lo == pytest.approx(r.hi) == pytest.approx(8 / 80 - 20 / 80)
+
+
+def test_inconsistent_counts_infeasible_for_inference_too():
+    import ione.inference as inf
+    items = [inf.Item("events", 0, (0, 1, 2), 5, 300), inf.Item("events", 1, (0, 1, 2), 5, 300),
+             inf.Item("risk", 0, (0, 1), 9, 200), inf.Item("risk", 1, (1, 2), 3, 200)]
+    spec = inf.TableSpec(3, (300, 300), items, (1,))
+    assert inf.identification_bounds(spec).status == inf.Status.INFEASIBLE
+    assert inf.projection_confidence_set(spec).status == inf.Status.INFEASIBLE
