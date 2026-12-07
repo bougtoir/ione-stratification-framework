@@ -44,3 +44,24 @@ open(src, "w").write(tex)
 subprocess.run(["pandoc", src, "-s", "--resource-path", D, "-o", os.path.join(D, "ione_jas.docx")], check=True, cwd=D)
 os.remove(src)
 print("ok", len(items), "references")
+
+# Post-process tables: fit to text width, small font (pandoc leaves them unsized)
+from docx import Document
+from docx.shared import Pt, Cm
+from docx.oxml.ns import qn
+from docx.oxml import OxmlElement
+doc = Document(os.path.join(D, "ione_jas.docx"))
+for t in doc.tables:
+    tblPr = t._tbl.tblPr
+    for el in tblPr.findall(qn("w:tblW")) + tblPr.findall(qn("w:tblLayout")):
+        tblPr.remove(el)
+    w = OxmlElement("w:tblW"); w.set(qn("w:w"), "5000"); w.set(qn("w:type"), "pct"); tblPr.append(w)
+    ncol = max(len(r._tr.tc_lst) for r in t.rows)
+    for row in t.rows:
+        for c in row.cells:
+            c.width = Cm(16.0 / ncol)
+            for p in c.paragraphs:
+                for r in p.runs:
+                    r.font.size = Pt(7 if ncol > 5 else 9)
+doc.save(os.path.join(D, "ione_jas.docx"))
+print("tables fitted:", len(doc.tables))
