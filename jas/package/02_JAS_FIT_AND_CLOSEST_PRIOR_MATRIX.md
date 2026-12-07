@@ -1,22 +1,17 @@
 # 02 JAS fit and closest-prior matrix
 
 ## Official JAS requirements — verification status
-| item | status (2026-12-07 UTC) |
-|---|---|
-| Aims & Scope, Instructions for Authors (tandfonline.com/journals/cjas20; …journalInformation?journalCode=cjas20&show=instructions) | **NOT VERIFIED**: HTTP 403 / Cloudflare human-verification for curl, a text proxy and the session browser; Internet Archive offline. The challenge was not bypassed. |
-| Generic T&F author-services pages | archived in data/raw (generic only, not JAS-specific) |
-| Article types and page limits | **UNVERIFIED** values from the task prompt: Application Note ≤ 15 manuscript pages, requiring an innovative application with convincing findings; Original Research typically ≤ 20 pages |
-| OA route | hybrid journal; subscription (non-APC) route intended per author decision; not verified on the live page |
-| Template / reference style | not verified; the manuscript uses a neutral single-column LaTeX article with numbered references, to be converted once the live instructions are available |
+| item | evidence | status (2026-12-07) |
+|---|---|---|
+| Live Aims & Scope / Instructions for Authors pages (tandfonline.com, journalCode=cjas20) | HTTP 403 / Cloudflare human verification for curl and the session browser; not bypassed | live page **not archived** |
+| Application Note categories: (1) General Application, (2) **Software paper** | user-provided screenshots of the official instructions, jas/evidence/jas_instructions/IMG_8159–8162.png (ledger with SHA-256) | **verified from screenshots** |
+| Software paper content: introduction with current data challenges; methodology background; application of the software to the data challenges; simulation studies for similarly structured data; conclusion/discussion; online supplement = detailed software manual showing all functionalities on an example data set besides the paper's data | same | verified from screenshots |
+| Manuscript order: title page; abstract; keywords; main text (introduction, materials and methods, results, discussion); acknowledgments; declaration of interest; references; appendices; tables with captions on individual pages; figures; figure captions as a list | same | verified from screenshots |
+| Length ≤ 15 pages; unstructured abstract of 200 words; 3–6 keywords | same | verified from screenshots |
+| OA route / APC, template, reference style details | not in the screenshots | **not verified**; subscription (non-APC) route intended by the author |
 
-Consequence: every format decision below is provisional; the final decision (final_decision.md) is conditional on verifying these items.
-
-## Article-type assessment
-- *Application Note*: requires an innovative application with convincing findings. The applications (RECOVERY, ISIS-2) are
-  reanalyses of well-known trials; the findings are modest (one stratum certified, others ambiguous). Not a strong Application Note.
-- *Original Research*: the method-and-validation contribution — a general exact LP formulation for arbitrary aggregate reporting
-  patterns with a finite-sample-valid projection confidence set, systematic ADEMP evaluation and refusal semantics — is a credible,
-  if incremental, applied-statistics methods paper. **Provisional choice: Original Research**, ≤ 20 pages.
+## Article-type decision
+**Application Note — Software paper.** IONE is a software contribution: a table-native input schema, an exact LP engine for any item pattern and K ≥ 2 strata, a separate finite-sample layer, refusal states, and validation. The required structure (data challenges → method background → application → simulation → manual) matches the work directly: RECOVERY and ISIS-2 are the data challenges, the locked ADEMP study is the simulation for similarly structured data, and S1_software_manual.pdf shows all functions on a separate synthetic age-stratified example. The previous provisional choice (Original Research) is withdrawn: the core partial-identification layer is classical and the finite-sample procedure is conservative, so the defensible claim is safe, reproducible software rather than a new method.
 
 ## Closest prior work (DOIs verified via Crossref: jas/bib/crossref_verified.json)
 | # | reference | input | assumptions | output | sampling uncertainty | code | IONE increment |
