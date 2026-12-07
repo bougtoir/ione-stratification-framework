@@ -114,7 +114,7 @@ with open(os.path.join(GEN, "table_recovery.tex"), "w") as f:
     lab = {"IMV": "Ventilated", "O2": "Oxygen only", "noO2": "No oxygen"}
     short = {"IDENTIFICATION_ONLY_AMBIGUOUS": "ambiguous", "IDENTIFICATION_ONLY_NEGATIVE": "negative",
              "IDENTIFICATION_ONLY_POSITIVE": "positive", "AMBIGUOUS": "ambiguous",
-             "INFERENTIALLY_SUPPORTED_NEGATIVE": "supported $<0$", "INFERENTIALLY_SUPPORTED_POSITIVE": "supported $>0$"}
+             "INFERENTIALLY_SUPPORTED_NEGATIVE": "supported neg.", "INFERENTIALLY_SUPPORTED_POSITIVE": "supported pos."}
     for t in ("IMV", "O2", "noO2"):
         for lev in ("L1", "L2", "PART", "SUB", "L3"):
             a, b = get("RECOVERY", t, lev, "IONE_ID"), get("RECOVERY", t, lev, "IONE_UA")
