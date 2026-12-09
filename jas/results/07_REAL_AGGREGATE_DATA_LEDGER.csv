@@ -1,0 +1,22 @@
+study,outcome,stratum,arm_or_comparison,events_or_summary,n,source_file,location,extraction_verification
+RECOVERY,28-day death,IMV,usual care,283,683,data/raw/recovery_PMC7383595_fulltext.xml,Table 1 (stratum size); Results text (% died),unique integer combination matching 1-dp percentages and published arm total; equals Figure 3 counts in prior ledger ajs/audit/r_ledger.csv
+RECOVERY,28-day death,IMV,dexamethasone,95,324,data/raw/recovery_PMC7383595_fulltext.xml,Table 1 (stratum size); Results text (% died),unique integer combination matching 1-dp percentages and published arm total; equals Figure 3 counts in prior ledger ajs/audit/r_ledger.csv
+RECOVERY,28-day death,O2,usual care,682,2604,data/raw/recovery_PMC7383595_fulltext.xml,Table 1 (stratum size); Results text (% died),unique integer combination matching 1-dp percentages and published arm total; equals Figure 3 counts in prior ledger ajs/audit/r_ledger.csv
+RECOVERY,28-day death,O2,dexamethasone,298,1279,data/raw/recovery_PMC7383595_fulltext.xml,Table 1 (stratum size); Results text (% died),unique integer combination matching 1-dp percentages and published arm total; equals Figure 3 counts in prior ledger ajs/audit/r_ledger.csv
+RECOVERY,28-day death,noO2,usual care,145,1034,data/raw/recovery_PMC7383595_fulltext.xml,Table 1 (stratum size); Results text (% died),unique integer combination matching 1-dp percentages and published arm total; equals Figure 3 counts in prior ledger ajs/audit/r_ledger.csv
+RECOVERY,28-day death,noO2,dexamethasone,89,501,data/raw/recovery_PMC7383595_fulltext.xml,Table 1 (stratum size); Results text (% died),unique integer combination matching 1-dp percentages and published arm total; equals Figure 3 counts in prior ledger ajs/audit/r_ledger.csv
+RECOVERY,28-day death,all,usual care,1110,4321,data/raw/recovery_PMC7383595_fulltext.xml,Results text,direct
+RECOVERY,28-day death,all,dexamethasone,482,2104,data/raw/recovery_PMC7383595_fulltext.xml,Results text,direct
+ISIS-2,5-week vascular death,all,streptokinase vs placebo infusion,791/8592 vs 1029/8595,,data/raw/isis2_pubmed_2899772.xml,Abstract,direct
+ISIS-2,5-week vascular death,all,aspirin vs placebo tablets,804/8587 vs 1016/8600,,data/raw/isis2_pubmed_2899772.xml,Abstract,direct
+ISIS-2,5-week vascular death,all,both vs neither,343/4292 vs 568/4300,,data/raw/isis2_pubmed_2899772.xml,Abstract,direct
+ISIS-2,5-week vascular death,0-4 h,streptokinase,odds reduction 35% SD 6,,data/raw/isis2_pubmed_2899772.xml,Abstract,published ratio summary; arm-by-stratum counts not in archived source
+ISIS-2,5-week vascular death,5-12 h,streptokinase,odds reduction 16% SD 7,,data/raw/isis2_pubmed_2899772.xml,Abstract,published ratio summary; arm-by-stratum counts not in archived source
+ISIS-2,5-week vascular death,13-24 h,streptokinase,odds reduction 21% SD 12,,data/raw/isis2_pubmed_2899772.xml,Abstract,published ratio summary; arm-by-stratum counts not in archived source
+ISIS-2,5-week vascular death,0-4 h,aspirin,odds reduction 25% SD 7,,data/raw/isis2_pubmed_2899772.xml,Abstract,published ratio summary; arm-by-stratum counts not in archived source
+ISIS-2,5-week vascular death,5-12 h,aspirin,odds reduction 21% SD 7,,data/raw/isis2_pubmed_2899772.xml,Abstract,published ratio summary; arm-by-stratum counts not in archived source
+ISIS-2,5-week vascular death,13-24 h,aspirin,odds reduction 21% SD 12,,data/raw/isis2_pubmed_2899772.xml,Abstract,published ratio summary; arm-by-stratum counts not in archived source
+ISIS-2,5-week vascular death,0-4 h,streptokinase+aspirin,odds reduction 53% SD 8,,data/raw/isis2_pubmed_2899772.xml,Abstract,published ratio summary; arm-by-stratum counts not in archived source
+ISIS-2,5-week vascular death,5-12 h,streptokinase+aspirin,odds reduction 32% SD 9,,data/raw/isis2_pubmed_2899772.xml,Abstract,published ratio summary; arm-by-stratum counts not in archived source
+ISIS-2,5-week vascular death,13-24 h,streptokinase+aspirin,odds reduction 38% SD 15,,data/raw/isis2_pubmed_2899772.xml,Abstract,published ratio summary; arm-by-stratum counts not in archived source
+WHO REACT,28-day all-cause death,all,corticosteroids vs usual care/placebo,222/678 vs 425/1025,,data/raw/react_europepmc_search_32876694.json,Abstract,direct (prospective meta-analysis of 7 trials)

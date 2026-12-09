@@ -1,0 +1,38 @@
+{
+ "strata": [
+  "IMV",
+  "O2",
+  "noO2"
+ ],
+ "arm_n": {
+  "control": 4321,
+  "treatment": 2104
+ },
+ "target": [
+  "noO2"
+ ],
+ "stratifier_timing": "baseline",
+ "event_label": "28-day death",
+ "source": "RECOVERY, NEJM 2021;384:693-704 (PMC7383595), Table 1 and Results",
+ "name": "RECOVERY noO2, L3 (published)",
+ "items": [
+  {
+   "kind": "risk",
+   "arm": "control",
+   "strata": [
+    "noO2"
+   ],
+   "count": 145,
+   "denom": 1034
+  },
+  {
+   "kind": "risk",
+   "arm": "treatment",
+   "strata": [
+    "noO2"
+   ],
+   "count": 89,
+   "denom": 501
+  }
+ ]
+}

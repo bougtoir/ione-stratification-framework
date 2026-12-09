@@ -1,0 +1,1283 @@
+{
+ "duarte2023": {
+  "doi": "10.1080/01621459.2023.2216909",
+  "title": "An Automated Approach to Causal Inference in Discrete Settings",
+  "journal": "Journal of the American Statistical Association",
+  "year": 2023,
+  "authors": [
+   [
+    "Duarte",
+    "Guilherme"
+   ],
+   [
+    "Finkelstein",
+    "Noam"
+   ],
+   [
+    "Knox",
+    "Dean"
+   ],
+   [
+    "Mummolo",
+    "Jonathan"
+   ],
+   [
+    "Shpitser",
+    "Ilya"
+   ]
+  ],
+  "volume": null,
+  "issue": null,
+  "page": "1-16"
+ },
+ "sachs2023": {
+  "doi": "10.1080/10618600.2022.2071905",
+  "title": "A General Method for Deriving Tight Symbolic Bounds on Causal Effects",
+  "journal": "Journal of Computational and Graphical Statistics",
+  "year": 2022,
+  "authors": [
+   [
+    "Sachs",
+    "Michael C."
+   ],
+   [
+    "Jonzon",
+    "Gustav"
+   ],
+   [
+    "Sj\u00f6lander",
+    "Arvid"
+   ],
+   [
+    "Gabriel",
+    "Erin E."
+   ]
+  ],
+  "volume": "32",
+  "issue": "2",
+  "page": "567-576"
+ },
+ "chh2007": {
+  "doi": "10.1111/j.1468-0262.2007.00794.x",
+  "title": "Estimation and Confidence Regions for Parameter Sets in Econometric Models",
+  "journal": "Econometrica",
+  "year": 2007,
+  "authors": [
+   [
+    "Chernozhukov",
+    "Victor"
+   ],
+   [
+    "Hong",
+    "Han"
+   ],
+   [
+    "Tamer",
+    "Elie"
+   ]
+  ],
+  "volume": "75",
+  "issue": "5",
+  "page": "1243-1284"
+ },
+ "stoye2009": {
+  "doi": "10.3982/ecta7347",
+  "title": "More on Confidence Intervals for Partially Identified Parameters",
+  "journal": "Econometrica",
+  "year": 2009,
+  "authors": [],
+  "volume": "77",
+  "issue": "4",
+  "page": "1299-1315"
+ },
+ "clopper1934": {
+  "doi": "10.1093/biomet/26.4.404",
+  "title": "THE USE OF CONFIDENCE OR FIDUCIAL LIMITS ILLUSTRATED IN THE CASE OF THE BINOMIAL",
+  "journal": "Biometrika",
+  "year": 1934,
+  "authors": [
+   [
+    "CLOPPER",
+    "C. J."
+   ],
+   [
+    "PEARSON",
+    "E. S."
+   ]
+  ],
+  "volume": "26",
+  "issue": "4",
+  "page": "404-413"
+ },
+ "newcombe1998": {
+  "doi": "10.1002/(sici)1097-0258(19980430)17:8<873::aid-sim779>3.0.co;2-i",
+  "title": "Interval estimation for the difference between independent proportions: comparison of eleven methods",
+  "journal": "Statistics in Medicine",
+  "year": 1998,
+  "authors": [
+   [
+    "Newcombe",
+    "Robert G."
+   ]
+  ],
+  "volume": "17",
+  "issue": "8",
+  "page": "873-890"
+ },
+ "romano2010": {
+  "doi": "10.3982/ecta6706",
+  "title": "Inference for the Identified Set in Partially Identified Econometric Models",
+  "journal": "Econometrica",
+  "year": 2010,
+  "authors": [],
+  "volume": "78",
+  "issue": "1",
+  "page": "169-211"
+ },
+ "kline2016": {
+  "doi": "10.3982/qe399",
+  "title": "Bayesian inference in a class of partially identified models",
+  "journal": "Quantitative Economics",
+  "year": 2016,
+  "authors": [
+   [
+    "Kline",
+    "Brendan"
+   ],
+   [
+    "Tamer",
+    "Elie"
+   ]
+  ],
+  "volume": "7",
+  "issue": "2",
+  "page": "329-366"
+ },
+ "sun2010": {
+  "doi": "10.1136/bmj.c117",
+  "title": "Is a subgroup effect believable? Updating criteria to evaluate the credibility of subgroup analyses",
+  "journal": "BMJ",
+  "year": 2010,
+  "authors": [
+   [
+    "Sun",
+    "X."
+   ],
+   [
+    "Briel",
+    "M."
+   ],
+   [
+    "Walter",
+    "S. D."
+   ],
+   [
+    "Guyatt",
+    "G. H."
+   ]
+  ],
+  "volume": "340",
+  "issue": "mar30 3",
+  "page": "c117-c117"
+ },
+ "kent2020": {
+  "doi": "10.7326/m18-3667",
+  "title": "The Predictive Approaches to Treatment effect Heterogeneity (PATH) Statement",
+  "journal": "Annals of Internal Medicine",
+  "year": 2020,
+  "authors": [
+   [
+    "Kent",
+    "David M."
+   ],
+   [
+    "Paulus",
+    "Jessica K."
+   ],
+   [
+    "van Klaveren",
+    "David"
+   ],
+   [
+    "D'Agostino",
+    "Ralph"
+   ],
+   [
+    "Goodman",
+    "Steve"
+   ],
+   [
+    "Hayward",
+    "Rodney"
+   ],
+   [
+    "Ioannidis",
+    "John P.A."
+   ],
+   [
+    "Patrick-Lake",
+    "Bray"
+   ],
+   [
+    "Morton",
+    "Sally"
+   ],
+   [
+    "Pencina",
+    "Michael"
+   ],
+   [
+    "Raman",
+    "Gowri"
+   ],
+   [
+    "Ross",
+    "Joseph S."
+   ],
+   [
+    "Selker",
+    "Harry P."
+   ],
+   [
+    "Varadhan",
+    "Ravi"
+   ],
+   [
+    "Vickers",
+    "Andrew"
+   ],
+   [
+    "Wong",
+    "John B."
+   ],
+   [
+    "Steyerberg",
+    "Ewout W."
+   ]
+  ],
+  "volume": "172",
+  "issue": "1",
+  "page": "35-45"
+ },
+ "moon2026": {
+  "doi": "10.1080/07474938.2025.2604682",
+  "title": "Partial identification of individual-level parameters using aggregate data in a nonparametric model",
+  "journal": "Econometric Reviews",
+  "year": 2026,
+  "authors": [
+   [
+    "Moon",
+    "Sarah"
+   ]
+  ],
+  "volume": "45",
+  "issue": "5",
+  "page": "681-702"
+ },
+ "imbens2004": {
+  "doi": "10.1111/j.1468-0262.2004.00555.x",
+  "title": "Confidence Intervals for Partially Identified Parameters",
+  "journal": "Econometrica",
+  "year": 2004,
+  "authors": [
+   [
+    "Imbens",
+    "Guido W."
+   ],
+   [
+    "Manski",
+    "Charles F."
+   ]
+  ],
+  "volume": "72",
+  "issue": "6",
+  "page": "1845-1857"
+ },
+ "cross2002": {
+  "doi": "10.1111/1468-0262.00279",
+  "title": "Regressions, Short and Long",
+  "journal": "Econometrica",
+  "year": 2002,
+  "authors": [
+   [
+    "Cross",
+    "Philip J."
+   ],
+   [
+    "Manski",
+    "Charles F."
+   ]
+  ],
+  "volume": "70",
+  "issue": "1",
+  "page": "357-368"
+ },
+ "ding2016": {
+  "doi": "10.1111/rssb.12124",
+  "title": "Randomization Inference for Treatment Effect Variation",
+  "journal": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+  "year": 2015,
+  "authors": [
+   [
+    "Ding",
+    "Peng"
+   ],
+   [
+    "Feller",
+    "Avi"
+   ],
+   [
+    "Miratrix",
+    "Luke"
+   ]
+  ],
+  "volume": "78",
+  "issue": "3",
+  "page": "655-671"
+ },
+ "wang2007": {
+  "doi": "10.1056/nejmsr077003",
+  "title": "Statistics in Medicine \u2014 Reporting of Subgroup Analyses in Clinical Trials",
+  "journal": "New England Journal of Medicine",
+  "year": 2007,
+  "authors": [
+   [
+    "Wang",
+    "Rui"
+   ],
+   [
+    "Lagakos",
+    "Stephen W."
+   ],
+   [
+    "Ware",
+    "James H."
+   ],
+   [
+    "Hunter",
+    "David J."
+   ],
+   [
+    "Drazen",
+    "Jeffrey M."
+   ]
+  ],
+  "volume": "357",
+  "issue": "21",
+  "page": "2189-2194"
+ },
+ "balke1997": {
+  "doi": "10.1080/01621459.1997.10474074",
+  "title": "Bounds on Treatment Effects from Studies with Imperfect Compliance",
+  "journal": "Journal of the American Statistical Association",
+  "year": 1997,
+  "authors": [
+   [
+    "Balke",
+    "Alexander"
+   ],
+   [
+    "Pearl",
+    "Judea"
+   ]
+  ],
+  "volume": "92",
+  "issue": "439",
+  "page": "1171-1176"
+ },
+ "horowitz2000": {
+  "doi": "10.1080/01621459.2000.10473902",
+  "title": "Nonparametric Analysis of Randomized Experiments with Missing Covariate and Outcome Data",
+  "journal": "Journal of the American Statistical Association",
+  "year": 2000,
+  "authors": [
+   [
+    "Horowitz",
+    "Joel L."
+   ],
+   [
+    "Manski",
+    "Charles F."
+   ]
+  ],
+  "volume": "95",
+  "issue": "449",
+  "page": "77-84"
+ },
+ "pearl2014": {
+  "doi": "10.1214/14-sts486",
+  "title": "External Validity: From Do-Calculus to Transportability Across Populations",
+  "journal": "Statistical Science",
+  "year": 2014,
+  "authors": [
+   [
+    "Pearl",
+    "Judea"
+   ],
+   [
+    "Bareinboim",
+    "Elias"
+   ]
+  ],
+  "volume": "29",
+  "issue": "4",
+  "page": "579-595"
+ },
+ "vanderweele2017": {
+  "doi": "10.7326/m16-2607",
+  "title": "Sensitivity Analysis in Observational Research: Introducing the E-Value",
+  "journal": "Annals of Internal Medicine",
+  "year": 2017,
+  "authors": [
+   [
+    "VanderWeele",
+    "Tyler J."
+   ],
+   [
+    "Ding",
+    "Peng"
+   ]
+  ],
+  "volume": "167",
+  "issue": "4",
+  "page": "268-274"
+ },
+ "viechtbauer2010": {
+  "doi": "10.18637/jss.v036.i03",
+  "title": "Conducting Meta-Analyses in\n                    <i>R</i>\n                    with the\n                    <b>metafor</b>\n                    Package",
+  "journal": "Journal of Statistical Software",
+  "year": 2010,
+  "authors": [
+   [
+    "Viechtbauer",
+    "Wolfgang"
+   ]
+  ],
+  "volume": "36",
+  "issue": "3",
+  "page": null
+ },
+ "recovery2021": {
+  "doi": "10.1056/nejmoa2021436",
+  "title": "Dexamethasone in Hospitalized Patients with Covid-19",
+  "journal": "New England Journal of Medicine",
+  "year": 2021,
+  "authors": [
+   [
+    null,
+    null
+   ]
+  ],
+  "volume": "384",
+  "issue": "8",
+  "page": "693-704"
+ },
+ "isis2_1988": {
+  "doi": "10.1016/s0140-6736(88)92833-4",
+  "title": "RANDOMISED TRIAL OF INTRAVENOUS STREPTOKINASE, ORAL ASPIRIN, BOTH, OR NEITHER AMONG 17 187 CASES OF SUSPECTED ACUTE MYOCARDIAL INFARCTION: ISIS-2",
+  "journal": "The Lancet",
+  "year": 1988,
+  "authors": [],
+  "volume": "332",
+  "issue": "8607",
+  "page": "349-360"
+ },
+ "react2020": {
+  "doi": "10.1001/jama.2020.17023",
+  "title": "Association Between Administration of Systemic Corticosteroids and Mortality Among Critically Ill Patients With COVID-19",
+  "journal": "JAMA",
+  "year": 2020,
+  "authors": [
+   [
+    null,
+    null
+   ],
+   [
+    "Sterne",
+    "Jonathan A. C."
+   ],
+   [
+    "Murthy",
+    "Srinivas"
+   ],
+   [
+    "Diaz",
+    "Janet V."
+   ],
+   [
+    "Slutsky",
+    "Arthur S."
+   ],
+   [
+    "Villar",
+    "Jes\u00fas"
+   ],
+   [
+    "Angus",
+    "Derek C."
+   ],
+   [
+    "Annane",
+    "Djillali"
+   ],
+   [
+    "Azevedo",
+    "Luciano Cesar Pontes"
+   ],
+   [
+    "Berwanger",
+    "Otavio"
+   ],
+   [
+    "Cavalcanti",
+    "Alexandre B."
+   ],
+   [
+    "Dequin",
+    "Pierre-Francois"
+   ],
+   [
+    "Du",
+    "Bin"
+   ],
+   [
+    "Emberson",
+    "Jonathan"
+   ],
+   [
+    "Fisher",
+    "David"
+   ],
+   [
+    "Giraudeau",
+    "Bruno"
+   ],
+   [
+    "Gordon",
+    "Anthony C."
+   ],
+   [
+    "Granholm",
+    "Anders"
+   ],
+   [
+    "Green",
+    "Cameron"
+   ],
+   [
+    "Haynes",
+    "Richard"
+   ],
+   [
+    "Heming",
+    "Nicholas"
+   ],
+   [
+    "Higgins",
+    "Julian P. T."
+   ],
+   [
+    "Horby",
+    "Peter"
+   ],
+   [
+    "J\u00fcni",
+    "Peter"
+   ],
+   [
+    "Landray",
+    "Martin J."
+   ],
+   [
+    "Le Gouge",
+    "Amelie"
+   ],
+   [
+    "Leclerc",
+    "Marie"
+   ],
+   [
+    "Lim",
+    "Wei Shen"
+   ],
+   [
+    "Machado",
+    "Fl\u00e1via R."
+   ],
+   [
+    "McArthur",
+    "Colin"
+   ],
+   [
+    "Meziani",
+    "Ferhat"
+   ],
+   [
+    "M\u00f8ller",
+    "Morten Hylander"
+   ],
+   [
+    "Perner",
+    "Anders"
+   ],
+   [
+    "Petersen",
+    "Marie Warrer"
+   ],
+   [
+    "Savovic",
+    "Jelena"
+   ],
+   [
+    "Tomazini",
+    "Bruno"
+   ],
+   [
+    "Veiga",
+    "Viviane C."
+   ],
+   [
+    "Webb",
+    "Steve"
+   ],
+   [
+    "Marshall",
+    "John C."
+   ]
+  ],
+  "volume": "324",
+  "issue": "13",
+  "page": "1330"
+ },
+ "numpy2020": {
+  "doi": "10.1038/s41586-020-2649-2",
+  "title": "Array programming with NumPy",
+  "journal": "Nature",
+  "year": 2020,
+  "authors": [
+   [
+    "Harris",
+    "Charles R."
+   ],
+   [
+    "Millman",
+    "K. Jarrod"
+   ],
+   [
+    "van der Walt",
+    "St\u00e9fan J."
+   ],
+   [
+    "Gommers",
+    "Ralf"
+   ],
+   [
+    "Virtanen",
+    "Pauli"
+   ],
+   [
+    "Cournapeau",
+    "David"
+   ],
+   [
+    "Wieser",
+    "Eric"
+   ],
+   [
+    "Taylor",
+    "Julian"
+   ],
+   [
+    "Berg",
+    "Sebastian"
+   ],
+   [
+    "Smith",
+    "Nathaniel J."
+   ],
+   [
+    "Kern",
+    "Robert"
+   ],
+   [
+    "Picus",
+    "Matti"
+   ],
+   [
+    "Hoyer",
+    "Stephan"
+   ],
+   [
+    "van Kerkwijk",
+    "Marten H."
+   ],
+   [
+    "Brett",
+    "Matthew"
+   ],
+   [
+    "Haldane",
+    "Allan"
+   ],
+   [
+    "del R\u00edo",
+    "Jaime Fern\u00e1ndez"
+   ],
+   [
+    "Wiebe",
+    "Mark"
+   ],
+   [
+    "Peterson",
+    "Pearu"
+   ],
+   [
+    "G\u00e9rard-Marchant",
+    "Pierre"
+   ],
+   [
+    "Sheppard",
+    "Kevin"
+   ],
+   [
+    "Reddy",
+    "Tyler"
+   ],
+   [
+    "Weckesser",
+    "Warren"
+   ],
+   [
+    "Abbasi",
+    "Hameer"
+   ],
+   [
+    "Gohlke",
+    "Christoph"
+   ],
+   [
+    "Oliphant",
+    "Travis E."
+   ]
+  ],
+  "volume": "585",
+  "issue": "7825",
+  "page": "357-362"
+ },
+ "scipy2020": {
+  "doi": "10.1038/s41592-019-0686-2",
+  "title": "SciPy 1.0: fundamental algorithms for scientific computing in Python",
+  "journal": "Nature Methods",
+  "year": 2020,
+  "authors": [
+   [
+    "Virtanen",
+    "Pauli"
+   ],
+   [
+    "Gommers",
+    "Ralf"
+   ],
+   [
+    "Oliphant",
+    "Travis E."
+   ],
+   [
+    "Haberland",
+    "Matt"
+   ],
+   [
+    "Reddy",
+    "Tyler"
+   ],
+   [
+    "Cournapeau",
+    "David"
+   ],
+   [
+    "Burovski",
+    "Evgeni"
+   ],
+   [
+    "Peterson",
+    "Pearu"
+   ],
+   [
+    "Weckesser",
+    "Warren"
+   ],
+   [
+    "Bright",
+    "Jonathan"
+   ],
+   [
+    "van der Walt",
+    "St\u00e9fan J."
+   ],
+   [
+    "Brett",
+    "Matthew"
+   ],
+   [
+    "Wilson",
+    "Joshua"
+   ],
+   [
+    "Millman",
+    "K. Jarrod"
+   ],
+   [
+    "Mayorov",
+    "Nikolay"
+   ],
+   [
+    "Nelson",
+    "Andrew R. J."
+   ],
+   [
+    "Jones",
+    "Eric"
+   ],
+   [
+    "Kern",
+    "Robert"
+   ],
+   [
+    "Larson",
+    "Eric"
+   ],
+   [
+    "Carey",
+    "C J"
+   ],
+   [
+    "Polat",
+    "\u0130lhan"
+   ],
+   [
+    "Feng",
+    "Yu"
+   ],
+   [
+    "Moore",
+    "Eric W."
+   ],
+   [
+    "VanderPlas",
+    "Jake"
+   ],
+   [
+    "Laxalde",
+    "Denis"
+   ],
+   [
+    "Perktold",
+    "Josef"
+   ],
+   [
+    "Cimrman",
+    "Robert"
+   ],
+   [
+    "Henriksen",
+    "Ian"
+   ],
+   [
+    "Quintero",
+    "E. A."
+   ],
+   [
+    "Harris",
+    "Charles R."
+   ],
+   [
+    "Archibald",
+    "Anne M."
+   ],
+   [
+    "Ribeiro",
+    "Ant\u00f4nio H."
+   ],
+   [
+    "Pedregosa",
+    "Fabian"
+   ],
+   [
+    "van Mulbregt",
+    "Paul"
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    "Vijaykumar",
+    "Aditya"
+   ],
+   [
+    "Bardelli",
+    "Alessandro Pietro"
+   ],
+   [
+    "Rothberg",
+    "Alex"
+   ],
+   [
+    "Hilboll",
+    "Andreas"
+   ],
+   [
+    "Kloeckner",
+    "Andreas"
+   ],
+   [
+    "Scopatz",
+    "Anthony"
+   ],
+   [
+    "Lee",
+    "Antony"
+   ],
+   [
+    "Rokem",
+    "Ariel"
+   ],
+   [
+    "Woods",
+    "C. Nathan"
+   ],
+   [
+    "Fulton",
+    "Chad"
+   ],
+   [
+    "Masson",
+    "Charles"
+   ],
+   [
+    "H\u00e4ggstr\u00f6m",
+    "Christian"
+   ],
+   [
+    "Fitzgerald",
+    "Clark"
+   ],
+   [
+    "Nicholson",
+    "David A."
+   ],
+   [
+    "Hagen",
+    "David R."
+   ],
+   [
+    "Pasechnik",
+    "Dmitrii V."
+   ],
+   [
+    "Olivetti",
+    "Emanuele"
+   ],
+   [
+    "Martin",
+    "Eric"
+   ],
+   [
+    "Wieser",
+    "Eric"
+   ],
+   [
+    "Silva",
+    "Fabrice"
+   ],
+   [
+    "Lenders",
+    "Felix"
+   ],
+   [
+    "Wilhelm",
+    "Florian"
+   ],
+   [
+    "Young",
+    "G."
+   ],
+   [
+    "Price",
+    "Gavin A."
+   ],
+   [
+    "Ingold",
+    "Gert-Ludwig"
+   ],
+   [
+    "Allen",
+    "Gregory E."
+   ],
+   [
+    "Lee",
+    "Gregory R."
+   ],
+   [
+    "Audren",
+    "Herv\u00e9"
+   ],
+   [
+    "Probst",
+    "Irvin"
+   ],
+   [
+    "Dietrich",
+    "J\u00f6rg P."
+   ],
+   [
+    "Silterra",
+    "Jacob"
+   ],
+   [
+    "Webber",
+    "James T"
+   ],
+   [
+    "Slavi\u010d",
+    "Janko"
+   ],
+   [
+    "Nothman",
+    "Joel"
+   ],
+   [
+    "Buchner",
+    "Johannes"
+   ],
+   [
+    "Kulick",
+    "Johannes"
+   ],
+   [
+    "Sch\u00f6nberger",
+    "Johannes L."
+   ],
+   [
+    "de Miranda Cardoso",
+    "Jos\u00e9 Vin\u00edcius"
+   ],
+   [
+    "Reimer",
+    "Joscha"
+   ],
+   [
+    "Harrington",
+    "Joseph"
+   ],
+   [
+    "Rodr\u00edguez",
+    "Juan Luis Cano"
+   ],
+   [
+    "Nunez-Iglesias",
+    "Juan"
+   ],
+   [
+    "Kuczynski",
+    "Justin"
+   ],
+   [
+    "Tritz",
+    "Kevin"
+   ],
+   [
+    "Thoma",
+    "Martin"
+   ],
+   [
+    "Newville",
+    "Matthew"
+   ],
+   [
+    "K\u00fcmmerer",
+    "Matthias"
+   ],
+   [
+    "Bolingbroke",
+    "Maximilian"
+   ],
+   [
+    "Tartre",
+    "Michael"
+   ],
+   [
+    "Pak",
+    "Mikhail"
+   ],
+   [
+    "Smith",
+    "Nathaniel J."
+   ],
+   [
+    "Nowaczyk",
+    "Nikolai"
+   ],
+   [
+    "Shebanov",
+    "Nikolay"
+   ],
+   [
+    "Pavlyk",
+    "Oleksandr"
+   ],
+   [
+    "Brodtkorb",
+    "Per A."
+   ],
+   [
+    "Lee",
+    "Perry"
+   ],
+   [
+    "McGibbon",
+    "Robert T."
+   ],
+   [
+    "Feldbauer",
+    "Roman"
+   ],
+   [
+    "Lewis",
+    "Sam"
+   ],
+   [
+    "Tygier",
+    "Sam"
+   ],
+   [
+    "Sievert",
+    "Scott"
+   ],
+   [
+    "Vigna",
+    "Sebastiano"
+   ],
+   [
+    "Peterson",
+    "Stefan"
+   ],
+   [
+    "More",
+    "Surhud"
+   ],
+   [
+    "Pudlik",
+    "Tadeusz"
+   ],
+   [
+    "Oshima",
+    "Takuya"
+   ],
+   [
+    "Pingel",
+    "Thomas J."
+   ],
+   [
+    "Robitaille",
+    "Thomas P."
+   ],
+   [
+    "Spura",
+    "Thomas"
+   ],
+   [
+    "Jones",
+    "Thouis R."
+   ],
+   [
+    "Cera",
+    "Tim"
+   ],
+   [
+    "Leslie",
+    "Tim"
+   ],
+   [
+    "Zito",
+    "Tiziano"
+   ],
+   [
+    "Krauss",
+    "Tom"
+   ],
+   [
+    "Upadhyay",
+    "Utkarsh"
+   ],
+   [
+    "Halchenko",
+    "Yaroslav O."
+   ],
+   [
+    "V\u00e1zquez-Baeza",
+    "Yoshiki"
+   ]
+  ],
+  "volume": "17",
+  "issue": "3",
+  "page": "261-272"
+ },
+ "huangfu2018": {
+  "doi": "10.1007/s12532-017-0130-5",
+  "title": "Parallelizing the dual revised simplex method",
+  "journal": "Mathematical Programming Computation",
+  "year": 2017,
+  "authors": [
+   [
+    "Huangfu",
+    "Q."
+   ],
+   [
+    "Hall",
+    "J. A. J."
+   ]
+  ],
+  "volume": "10",
+  "issue": "1",
+  "page": "119-142"
+ },
+ "morris2019": {
+  "doi": "10.1002/sim.8086",
+  "title": "Using simulation studies to evaluate statistical methods",
+  "journal": "Statistics in Medicine",
+  "year": 2019,
+  "authors": [
+   [
+    "Morris",
+    "Tim P."
+   ],
+   [
+    "White",
+    "Ian R."
+   ],
+   [
+    "Crowther",
+    "Michael J."
+   ]
+  ],
+  "volume": "38",
+  "issue": "11",
+  "page": "2074-2102"
+ },
+ "bonferroni_dunn1961": {
+  "doi": "10.1080/01621459.1961.10482090",
+  "title": "Multiple Comparisons among Means",
+  "journal": "Journal of the American Statistical Association",
+  "year": 1961,
+  "authors": [
+   [
+    "Dunn",
+    "Olive Jean"
+   ]
+  ],
+  "volume": "56",
+  "issue": "293",
+  "page": "52-64"
+ }
+}

@@ -1,0 +1,173 @@
+\documentclass[11pt]{article}\usepackage[a4paper,margin=2.3cm]{geometry}\input{glyphtounicode}\pdfgentounicode=1\usepackage{xurl,fancyvrb,amsmath}
+\usepackage[hidelinks]{hyperref}\begin{document}
+\begin{center}{\Large\bfseries Supplementary file S1. IONE software manual}\\[4pt] IONE version 0.3.0 --- Identifiability-Oriented Navigation of Evidence\end{center}
+All outputs below were produced by \texttt{jas/manuscript/build\_manual.py} running the package. The example table is \textbf{synthetic} (constructed for this manual; it is not real trial data and is not used in the paper): a two-arm trial with four age strata and target stratum $\ge80$ years.
+\section{Installation and tests}\begin{Verbatim}[fontsize=\small]
+pip install -e .[test]
+python -m pytest -q
+\end{Verbatim}
+\section{Input}
+A table is a JSON object (schema \texttt{docs/table\_spec.schema.json}): \texttt{strata}, \texttt{arm\_n} (control, treatment), \texttt{target} (one or more strata), \texttt{stratifier\_timing} (\texttt{baseline} or \texttt{post\_randomization}), \texttt{event\_label}, \texttt{source}, and \texttt{items}. Each item has \texttt{kind} = \texttt{size} (number of patients in the listed strata), \texttt{events} (number of events in the listed strata, denominator = arm size) or \texttt{risk} (events in the listed strata with denominator \texttt{denom} = the stratum-set size), plus \texttt{arm}, \texttt{strata}, \texttt{count} and an optional \texttt{label}. Only published numbers should be entered.
+
+\section{Example data (synthetic)}Full counts from which the reported items are taken:\begin{Verbatim}[fontsize=\small]
+control   n=[150, 160, 130, 60]  deaths=[6, 13, 21, 18]
+treatment n=[148, 158, 134, 60]  deaths=[5, 10, 16, 12]
+\end{Verbatim}
+\section{Information levels: identification-only and uncertainty-aware output}For each reporting level the function \texttt{audit\_table} returns both outputs. Identification-only sets use the published numbers as if exact; the 95\% projection set accounts for sampling.\begin{Verbatim}[fontsize=\scriptsize]
+L1    ID [-1.000, +1.000] IDENTIFICATION_ONLY_AMBIGUOUS    UA [-1.000, +1.000] AMBIGUOUS
+L2    ID [-0.967, +0.717] IDENTIFICATION_ONLY_AMBIGUOUS    UA [-1.000, +1.000] AMBIGUOUS
+PART  ID [-0.867, +0.633] IDENTIFICATION_ONLY_AMBIGUOUS    UA [-1.000, +1.000] AMBIGUOUS
+SUB   ID [-0.100, -0.100] IDENTIFICATION_ONLY_NEGATIVE     UA [-0.352, +0.166] AMBIGUOUS
+L3    ID [-0.100, -0.100] IDENTIFICATION_ONLY_NEGATIVE     UA [-0.352, +0.166] AMBIGUOUS
+\end{Verbatim}
+\section{Full traceable report (SUB level)}At SUB the target counts follow by subtraction; IONE reports them and uses the two-item interval.\begin{Verbatim}[fontsize=\scriptsize]
+{
+ "name": "SYNTHETIC age example, SUB",
+ "event": "death",
+ "estimand": "risk difference P(Y=1|X in T,A=1) - P(Y=1|X in T,A=0); negative = lower event risk under treatment",
+ "target_strata": [
+  3
+ ],
+ "identification_only": {
+  "status": "IDENTIFICATION_ONLY_NEGATIVE",
+  "lo": -0.1,
+  "hi": -0.1,
+  "detail": "identification only (plug-in sample proportions)",
+  "warning": "no sampling uncertainty; not an inferential statement"
+ },
+ "uncertainty_aware": {
+  "status": "AMBIGUOUS",
+  "lo": -0.352425,
+  "hi": 0.165653,
+  "level": 0.95,
+  "detail": "target counts reconstructed exactly from the report; Bonferroni-Clopper-Pearson over 2 arms"
+ },
+ "reconstructed_target_counts": [
+  [
+   18,
+   60
+  ],
+  [
+   12,
+   60
+  ]
+ ],
+ "items": [
+  {
+   "label": "control total deaths",
+   "kind": "events",
+   "arm": 0,
+   "strata": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "count": 58,
+   "denom": 500,
+   "cp_interval": [
+    0.078066,
+    0.163381
+   ]
+  },
+  {
+   "label": "control n <50",
+   "kind": "size",
+   "arm": 0,
+   "strata": [
+    0
+   ],
+   "count": 150,
+   "denom": 500,
+   "cp_interval": [
+    0.241993,
+    0.362884
+   ]
+  },
+  {
+   "label": "control n 50-64",
+   "kind": "size",
+   "arm": 0,
+   "strata": [
+    1
+   ],
+   "count": 160,
+   "denom": 500,
+   "cp_interval": [
+    0.260688,
+    0.3837
+   ]
+  },
+  {
+   "...": "11 further items"
+  }
+ ],
+ "not_addressed": [
+  "transport to a target population differing from the trial",
+  "effect modification within the target stratum",
+  "clinical utility and patient preferences"
+ ]
+}
+\end{Verbatim}
+\section{Target unions and thresholds}The target may be a union of strata, and \texttt{delta} sets a clinically motivated threshold (status refers to $\theta<\delta$ or $\theta>\delta$).\begin{Verbatim}[fontsize=\scriptsize]
+target 65-79 + >=80, L3: {  "status": "AMBIGUOUS",  "lo": -0.18656,  "hi": 0.066953,  "level":
+    0.95,  "detail": "target counts reconstructed exactly from the report; Bonferroni-Clopper-
+    Pearson over 2 arms" }
+target >=80, L3, delta=+0.00: AMBIGUOUS [-0.352, +0.166]
+target >=80, L3, delta=-0.05: AMBIGUOUS [-0.352, +0.166]
+\end{Verbatim}
+\section{Lower-level functions}\begin{Verbatim}[fontsize=\scriptsize]
+identification_bounds(spec): IDENTIFICATION_ONLY_AMBIGUOUS [-0.8667, +0.6333]
+projection_confidence_set(spec, 0.05): AMBIGUOUS [-1.0000, +1.0000] level=0.95
+projection_confidence_set(spec, 0.05, randomized=False): [-1.0000, +1.0000]
+reconstructed_counts(SUB spec): ((18, 60), (12, 60))
+ratio_sign(30% odds reduction, SD 10): {'status': 'INFERENTIALLY_SUPPORTED_NEGATIVE',
+    'reduction_ci': (np.float64(10.400360154599461), np.float64(49.59963984540054)), 'level':
+    0.95, 'rd_magnitude': 'UNSUPPORTED', 'note': 'sign only; RD magnitude needs stratum baseline
+    risk'}
+\end{Verbatim}
+\section{Refusals}\begin{Verbatim}[fontsize=\scriptsize]
+post-randomization stratifier: UNSUPPORTED
+contradictory items (total deaths < stratum deaths): INFEASIBLE
+solver status other than optimal -> SOLVER_FAILURE (no sign statement); see test_solver_failure_abstains
+\end{Verbatim}
+\section{Command line}\begin{Verbatim}[fontsize=\scriptsize]
+$ ione infer --json examples/manual_synthetic_age4.json
+{
+  "name": "SYNTHETIC age example, SUB",
+  "event": "death",
+  "estimand": "risk difference P(Y=1|X in T,A=1) - P(Y=1|X in T,A=0); negative = lower event risk under treatment",
+  "target_strata": [
+    3
+  ],
+  "identification_only": {
+    "status": "IDENTIFICATION_ONLY_NEGATIVE",
+    "lo": -0.1,
+    "hi": -0.1,
+    "detail": "identification only (plug-in sample proportions)",
+    "warning": "no sampling uncertainty; not an inferential statement"
+  },
+  "uncertainty_aware": {
+    "status": "AMBIGUOUS",
+    "lo": -0.352425,
+    "hi": 0.165653,
+    "level": 0.95,
+    "detail": "target counts reconstructed exactly from the report; Bonferroni-Clopper-Pearson over 2 arms"
+  },
+  "reconstructed_target_counts": [
+    [
+      18,
+      60
+    ],
+    [
+      12,
+...
+\end{Verbatim}
+Legacy commands kept for compatibility: \texttt{ione audit --study recovery}, \texttt{ione audit --csv file.csv}, \texttt{ione borrow-check --study recovery --target noO2}.
+\section{Reproducing the paper}\begin{Verbatim}[fontsize=\small]
+bash jas/reproduce.sh        # tests, real-data audits, simulation, figures, manuscript
+REPS=50 bash jas/reproduce.sh   # quick check with 50 replicates per scenario
+\end{Verbatim}
+\section{Interpretation rules}
+IDENTIFICATION\_ONLY statuses are not inferential. A sign statement does not imply a treatment recommendation. Ratio summaries give signs only. The output refers to the trial population; transport, unmeasured effect modification and utilities are not addressed.
+\end{document}

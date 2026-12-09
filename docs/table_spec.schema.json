@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "IONE published-table specification (ione infer)",
+  "type": "object",
+  "required": ["strata", "arm_n", "target", "items"],
+  "properties": {
+    "name": {"type": "string"},
+    "source": {"type": "string", "description": "citation and table/page of every count"},
+    "strata": {"type": "array", "items": {"type": "string"}, "minItems": 1,
+               "description": "mutually exclusive, exhaustive baseline strata (cells of one or more categorical stratifiers)"},
+    "arm_n": {"type": "object", "required": ["control", "treatment"],
+              "properties": {"control": {"type": "integer", "minimum": 1},
+                             "treatment": {"type": "integer", "minimum": 1}}},
+    "target": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "stratifier_timing": {"enum": ["baseline", "post_randomization"], "default": "baseline"},
+    "event_label": {"type": "string"},
+    "items": {"type": "array", "items": {
+      "type": "object", "required": ["kind", "arm", "strata", "count"],
+      "properties": {
+        "kind": {"enum": ["size", "events", "risk"],
+                 "description": "size: participants in strata (denom = arm n); events: events in strata (denom = arm n); risk: events in strata with denom = number of participants in strata"},
+        "arm": {"enum": ["control", "treatment"]},
+        "strata": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "count": {"type": "integer", "minimum": 0},
+        "denom": {"type": "integer", "minimum": 1},
+        "label": {"type": "string"}}}}
+  }
+}
