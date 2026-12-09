@@ -6,18 +6,27 @@ def esc(s):
     s = re.sub(r"<[^>]+>", "", s or "").strip()
     s = re.sub(r"\s+", " ", s)
     return s.replace("&", r"\&").replace("—", "--")
+# Crossref returns no authors for these two Econometrica records.
+MISSING_AUTHORS = {"stoye2009": [("Stoye", "Jörg")],
+                   "romano2010": [("Romano", "Joseph P."), ("Shaikh", "Azeem M.")]}
+# Protect capitalisation of proper names and acronyms from sentence-casing by BibTeX.
+TITLE_CASE = {"? Updating": "? {U}pdating", "(PATH)": "({PATH})", "Covid-19": "{COVID-19}",
+              "COVID-19": "{COVID-19}", "ISIS-2": "{ISIS-2}", "SciPy": "{SciPy}",
+              "Python": "{Python}", "NumPy": "{NumPy}", "Bayesian": "{B}ayesian"}
 out = []
 for k, m in meta.items():
     if "error" in m:
         continue
     groups = {"recovery2021": "{The RECOVERY Collaborative Group}",
               "react2020": "{WHO Rapid Evidence Appraisal for COVID-19 Therapies (REACT) Working Group}"}
-    people = [(f, g) for f, g in m["authors"] if f]
+    people = [(f.title() if f.isupper() else f, g) for f, g in m["authors"] if f] or MISSING_AUTHORS.get(k, [])
     people = people[:6] + [("others", "")] if len(people) > 6 else people
     auth = groups.get(k) or " and ".join(f"{f}, {g}" if g else f for f, g in people)
     if k == "isis2_1988":
         auth = "{ISIS-2 (Second International Study of Infarct Survival) Collaborative Group}"
     title = esc(m["title"])
+    for old, new in TITLE_CASE.items():
+        title = title.replace(old, new)
     if title.isupper():
         title = title.capitalize().replace("isis-2", "ISIS-2")
     fields = dict(author=auth, title="{" + title + "}", journal=esc(m["journal"]), year=str(m["year"]),

@@ -1,7 +1,7 @@
 # 08 Software comparison and usage
 
 ## Install
-    pip install -e .[test]        # Python >= 3.9; numpy, scipy
+    pip install -e .[test]        # Python >= 3.10; numpy, scipy
     python -m pytest -q
 
 ## Python API

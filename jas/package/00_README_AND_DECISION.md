@@ -1,6 +1,6 @@
 # 00 README and decision — IONE (Identifiability-Oriented Navigation of Evidence) for the Journal of Applied Statistics
 
-**Decision: FINALIZED FOR AUTHOR REVIEW, NOT SUBMITTED.** The last automated review (commit 1b32e7a) raised no new finding. Article type: Application Note — Software paper (verified from user-provided screenshots of the official instructions; the live page could not be archived because of Cloudflare). Submission, merge to main and release need explicit author approval.
+**Decision: FINALIZED FOR AUTHOR REVIEW, NOT SUBMITTED.** The last automated review (commit 1b32e7a) raised no new finding. Article type: Application Note — Software paper (author-supplied evidence: screenshots of the official instructions and the author's written confirmation; the live page could not be archived because of Cloudflare). Submission, merge to main and release need explicit author approval. Last-mile readiness check (2026-12-09): `final/FINAL_READINESS.md`; formatting remains on HOLD (`final/JAS_GUIDELINES_EVIDENCE_MATRIX.md`).
 
 ## Contents
 | file | content |

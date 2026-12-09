@@ -20,7 +20,7 @@ Legacy modules (`ione/aggregate.py` etc.) are unchanged; their tests still pass 
 | test_k4_target_union_of_strata | K=4, target = union of strata, closed form | generalisation |
 | test_cli_infer_json | CLI end-to-end JSON | interface |
 
-Result: `python -m pytest -q` → 60 passed (Python 3.10.12, NumPy 2.2.6, SciPy 1.15.3). CI matrix (.github/workflows/tests.yml): 3.9, 3.11, 3.12.
+Result at commit 05b7048 (2026-12-09): `python -m pytest -q` → 66 passed (Python 3.10.12, NumPy 2.2.6, SciPy 1.15.3). CI matrix (.github/workflows/tests.yml): 3.10, 3.11, 3.12 (3.9 dropped: unavailable on GitHub ubuntu-26.04 runners). Earlier counts (60 at the first audit, 61 at ff80403, 63 at 4a3194c) predate the review-round regression tests.
 
 ## Semantics audited
 1. *Identification-only output* uses the observed item proportions as if they were population values (plug-in identified set). It is

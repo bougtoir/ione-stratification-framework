@@ -10,8 +10,10 @@ I do not claim new optimisation methods; the software is a tested, open-source l
 
 An earlier, narrower version of this work, without the sampling-uncertainty layer or the simulation study, was declined by another journal. The present manuscript was rebuilt in response to that decision. It is not under consideration elsewhere. I have no competing interests to declare.
 
+For transparency: in April 2026 I posted a preprint under the same acronym, "IONE: Incoherence-Oriented Neutralisation and Extraction for Detecting Hidden Population Structure in Observational Studies" (Research Square, doi:10.21203/rs.3.rs-9271445/v1). That preprint concerns a different problem (detecting hidden population structure in observational data by simulation of stratification methods) and shares only the acronym, the author and the code repository with the present manuscript; its methods, analyses and results are not used here.
+
 Yours sincerely,
 
-Tatsuki Onishi
+Tatsuki Onishi (ORCID 0000-0001-7261-9062)
 Data Science and AI Innovation Research Promotion Center, Shiga University, Hikone, Japan
 bougtoir@gmail.com

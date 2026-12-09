@@ -1,7 +1,7 @@
 """Supplementary file S1: IONE software manual.  Every output shown is produced
 by running the package on a clearly labelled SYNTHETIC example table
 (examples/manual_synthetic_age4.json), which is not used in the paper."""
-import json, os, subprocess, sys, copy
+import json, os, subprocess, sys, copy, textwrap
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, ROOT)
 import ione
@@ -34,7 +34,7 @@ def fmt(obj):
     return json.dumps(obj, indent=1).replace("\\u2265", ">=")
 out = []
 add = out.append
-add(r"""\documentclass[11pt]{article}\usepackage[a4paper,margin=2.3cm]{geometry}\usepackage[T1]{fontenc}\input{glyphtounicode}\pdfgentounicode=1\usepackage{xurl,fancyvrb,amsmath}
+add(r"""\documentclass[11pt]{article}\usepackage[a4paper,margin=2.3cm]{geometry}\input{glyphtounicode}\pdfgentounicode=1\usepackage{xurl,fancyvrb,amsmath}
 \usepackage[hidelinks]{hyperref}\begin{document}
 \begin{center}{\Large\bfseries Supplementary file S1. IONE software manual}\\[4pt] IONE version %s --- Identifiability-Oriented Navigation of Evidence\end{center}
 All outputs below were produced by \texttt{jas/manuscript/build\_manual.py} running the package. The example table is \textbf{synthetic} (constructed for this manual; it is not real trial data and is not used in the paper): a two-arm trial with four age strata and target stratum $\ge80$ years.
@@ -61,7 +61,7 @@ add(fmt(rep))
 add(r"\end{Verbatim}")
 add(r"\section{Target unions and thresholds}The target may be a union of strata, and \texttt{delta} sets a clinically motivated threshold (status refers to $\theta<\delta$ or $\theta>\delta$).\begin{Verbatim}[fontsize=\scriptsize]")
 sp = spec_from_dict(table("L3", target=("65-79", ">=80")))
-add("target 65-79 + >=80, L3: " + fmt(short(audit_table(sp))["uncertainty_aware"]).replace("\n", " "))
+add(textwrap.fill("target 65-79 + >=80, L3: " + fmt(short(audit_table(sp))["uncertainty_aware"]).replace("\n", " "), 96, subsequent_indent="    "))
 for d in (0.0, -0.05):
     cs = projection_confidence_set(spec_from_dict(table("L3")), 0.05, d)
     add(f"target >=80, L3, delta={d:+.2f}: {cs.status.value} [{cs.lo:+.3f}, {cs.hi:+.3f}]")
@@ -75,7 +75,7 @@ c2 = projection_confidence_set(sp, 0.05, randomized=False)
 add(f"projection_confidence_set(spec, 0.05, randomized=False): [{c2.lo:+.4f}, {c2.hi:+.4f}]")
 add(f"reconstructed_counts(SUB spec): {reconstructed_counts(spec_from_dict(table('SUB')))}")
 r = ratio_sign(30.0, 10.0)
-add("ratio_sign(30% odds reduction, SD 10): " + str({k: (v.value if hasattr(v, "value") else v) for k, v in r.items()}))
+add(textwrap.fill("ratio_sign(30% odds reduction, SD 10): " + str({k: (v.value if hasattr(v, "value") else v) for k, v in r.items()}), 96, subsequent_indent="    "))
 add(r"\end{Verbatim}")
 add(r"\section{Refusals}\begin{Verbatim}[fontsize=\scriptsize]")
 add("post-randomization stratifier: " + audit_table(spec_from_dict(table("L3", timing="post_randomization")))["uncertainty_aware"]["status"])
