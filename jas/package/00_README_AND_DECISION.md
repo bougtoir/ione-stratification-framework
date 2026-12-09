@@ -1,6 +1,6 @@
 # 00 README and decision — IONE (Identifiability-Oriented Navigation of Evidence) for the Journal of Applied Statistics
 
-**Decision: READY FOR AUTHOR REVIEW, NOT SUBMITTED.** Article type: Application Note — Software paper (verified from user-provided screenshots of the official instructions; the live page could not be archived because of Cloudflare). Submission, merge to main and release need explicit author approval.
+**Decision: FINALIZED FOR AUTHOR REVIEW, NOT SUBMITTED.** The last automated review (commit 1b32e7a) raised no new finding. Article type: Application Note — Software paper (verified from user-provided screenshots of the official instructions; the live page could not be archived because of Cloudflare). Submission, merge to main and release need explicit author approval.
 
 ## Contents
 | file | content |
@@ -25,5 +25,5 @@ jas/manuscript/ione_jas.pdf (15 pages), ione_jas.docx (editable, native equation
 ## Main residual risks
 1. The finite-sample projection set is very conservative (it rarely declares a sign); reported as the main limitation.
 2. The partial-identification layer is classical; the contribution is software, which is why the Software paper category is used.
-3. The JAS live instructions page is not archived; APC/OA and template details are unverified.
+3. APC/OA (hybrid Open Select; no APC on the standard non-OA route), the 15-page Application Note limit and article-type eligibility are confirmed by the author (2026-12-09). The prescribed template, reference style and submission file format are **not verified** and remain a pre-submission check; no template conformance is claimed.
 4. The public main branch does not contain the earlier AJS work (force-pushed); this PR is based on the AJS branch.

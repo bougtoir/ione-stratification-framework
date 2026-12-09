@@ -1,14 +1,16 @@
 # 02 JAS fit and closest-prior matrix
 
 ## Official JAS requirements — verification status
-| item | evidence | status (2026-12-07) |
+| item | evidence | status (2026-12-09) |
 |---|---|---|
 | Live Aims & Scope / Instructions for Authors pages (tandfonline.com, journalCode=cjas20) | HTTP 403 / Cloudflare human verification for curl and the session browser; not bypassed | live page **not archived** |
 | Application Note categories: (1) General Application, (2) **Software paper** | user-provided screenshots of the official instructions, jas/evidence/jas_instructions/IMG_8159–8162.png (ledger with SHA-256) | **verified from screenshots** |
 | Software paper content: introduction with current data challenges; methodology background; application of the software to the data challenges; simulation studies for similarly structured data; conclusion/discussion; online supplement = detailed software manual showing all functionalities on an example data set besides the paper's data | same | verified from screenshots |
 | Manuscript order: title page; abstract; keywords; main text (introduction, materials and methods, results, discussion); acknowledgments; declaration of interest; references; appendices; tables with captions on individual pages; figures; figure captions as a list | same | verified from screenshots |
 | Length ≤ 15 pages; unstructured abstract of 200 words; 3–6 keywords | same | verified from screenshots |
-| OA route / APC, template, reference style details | not in the screenshots | **not verified**; subscription (non-APC) route intended by the author |
+| Publishing model and APC: hybrid (Open Select); the standard non-OA route has no APC | author's check of the official Aims & Scope and publishing policy (author message, 2026-12-09); not archived in this package | **confirmed by the author**; non-APC route intended |
+| Article types and length: Application Note ≤ 15 manuscript pages; Original Research normally ≤ 20; statistical-software papers (e.g. Python) eligible as Application Notes when they meet the stated contribution conditions | author's check (2026-12-09) and screenshots | **confirmed by the author** |
+| Prescribed template, reference style and submission file format (Instructions for Authors detail) | not available | **not verified — check before submission**; no template conformance is claimed; the manuscript uses a generic LaTeX article layout and the DOCX |
 
 ## Article-type decision
 **Application Note — Software paper.** IONE is a software contribution: a table-native input schema, an exact LP engine for any item pattern and K ≥ 2 strata, a separate finite-sample layer, refusal states, and validation. The required structure (data challenges → method background → application → simulation → manual) matches the work directly: RECOVERY and ISIS-2 are the data challenges, the locked ADEMP study is the simulation for similarly structured data, and S1_software_manual.pdf shows all functions on a separate synthetic age-stratified example. The previous provisional choice (Original Research) is withdrawn: the core partial-identification layer is classical and the finite-sample procedure is conservative, so the defensible claim is safe, reproducible software rather than a new method.
